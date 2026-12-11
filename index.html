@@ -1,0 +1,2360 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KindUp — Piccoli gesti, grande slancio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #FFFDF8;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F7F5FF;
+      --bg-softer: #ECE8FF;
+      --text-main: #1E243B;
+      --text-secondary: #48506E;
+      --text-muted: #6C7494;
+      --accent-sage: #7C5CFA;
+      --accent-sage-dark: #5537D6;
+      --accent-sage-light: #EFEBFF;
+      --accent-coral: #FF785A;
+      --accent-coral-dark: #D95336;
+      --accent-coral-light: #FFF0EC;
+      --accent-gold: #FFB732;
+      --accent-gold-dark: #9A6300;
+      --accent-gold-light: #FFF8E6;
+      --accent-mint: #18A999;
+      --accent-mint-light: #E7F9F6;
+      --accent-sky: #2A9DF4;
+      --accent-sky-light: #EAF6FF;
+      --border-color: #E5E1F5;
+      --radius: 16px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 3px 10px rgba(30, 36, 59, 0.05);
+      --shadow-md: 0 10px 24px rgba(30, 36, 59, 0.08);
+      --shadow-lg: 0 20px 42px rgba(30, 36, 59, 0.16);
+      --transition: 0.18s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand-title, .btn, .chip, .nav-tab {
+      font-family: 'Fredoka', 'Nunito', system-ui, -apple-system, sans-serif;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: all var(--transition);
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2.5px solid var(--accent-sage);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(255, 253, 248, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--border-color);
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent-coral) 0%, var(--accent-gold) 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(255, 120, 90, 0.24);
+    }
+
+    .brand-title {
+      font-size: 1.16rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-color);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--accent-coral);
+      color: var(--text-main);
+      background: var(--accent-coral-light);
+    }
+
+    .nav-badge {
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #FFFFFF;
+      color: var(--accent-coral-dark);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .role-badge.free {
+      background: var(--accent-coral-light);
+      color: var(--accent-coral-dark);
+      border: 1px solid #FFD2C7;
+    }
+
+    .role-badge.adult {
+      background: var(--accent-gold-light);
+      color: var(--accent-gold-dark);
+      border: 1px solid #FFE1A1;
+    }
+
+    .role-badge.org {
+      background: var(--accent-sage-light);
+      color: var(--accent-sage-dark);
+      border: 1px solid #D7C9FF;
+    }
+
+    /* Sezioni principali in impaginazione continua */
+    main {
+      flex: 1;
+      padding: 22px 0 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .page-section {
+      scroll-margin-top: 78px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Cards & Layout Utilities */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+    }
+
+    .card-soft {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 15px;
+    }
+
+    .section-art {
+      width: 100%;
+      max-height: 155px;
+      object-fit: contain;
+      border-radius: var(--radius);
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border-color);
+      padding: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-art.kids-art {
+      background: linear-gradient(135deg, #FFF7E6 0%, #EAF7FF 52%, #EBFBF6 100%);
+      border-color: #FFD98E;
+      max-height: 175px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .diary-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 960px) {
+      .diary-layout { grid-template-columns: 1.3fr 1fr; align-items: start; }
+    }
+
+    /* Typography & Buttons */
+    h1 { font-size: clamp(1.5rem, 2.9vw, 2.08rem); font-weight: 700; line-height: 1.18; letter-spacing: -0.01em; }
+    h2 { font-size: 1.28rem; font-weight: 700; line-height: 1.25; }
+    h3 { font-size: 1.03rem; font-weight: 700; line-height: 1.3; }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-coral-dark);
+      margin-bottom: 5px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--accent-sage);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-sage-dark);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-coral {
+      background: var(--accent-coral);
+      color: #FFFFFF;
+    }
+
+    .btn-coral:hover:not(:disabled) {
+      background: var(--accent-coral-dark);
+    }
+
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-softer);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+
+    /* Notice Banners */
+    .mode-banner {
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      border: 1.5px solid var(--border-color);
+    }
+
+    .mode-banner.free { background: var(--accent-coral-light); border-color: #FFD4C9; }
+    .mode-banner.school { background: var(--accent-mint-light); border-color: #B9ECE3; }
+    .mode-banner.adult { background: var(--accent-gold-light); border-color: #FFE09E; }
+    .mode-banner.org { background: var(--accent-sage-light); border-color: #D7C9FF; }
+
+    /* Qualitative Progress / Accent Bars */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-softer);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-coral), var(--accent-gold), var(--accent-mint));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-color);
+      background: var(--bg-main);
+      font-size: 0.88rem;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent-sage);
+      background: #fff;
+    }
+
+    /* Quiz Nuanced Options */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-card);
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      margin-bottom: 9px;
+      font-size: 0.92rem;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--accent-coral);
+      background: var(--bg-soft);
+    }
+
+    .quiz-option.selected {
+      border-color: var(--accent-coral);
+      background: var(--accent-coral-light);
+      font-weight: 700;
+    }
+
+    .kids-mode .quiz-option {
+      border-width: 2px;
+      border-radius: 18px;
+      padding: 14px 16px;
+      font-size: 0.98rem;
+      background: #FFFFFF;
+    }
+
+    .kids-mode .quiz-option:nth-child(1):hover, .kids-mode .quiz-option:nth-child(1).selected {
+      border-color: var(--accent-coral);
+      background: #FFF1ED;
+    }
+    .kids-mode .quiz-option:nth-child(2):hover, .kids-mode .quiz-option:nth-child(2).selected {
+      border-color: var(--accent-mint);
+      background: #E8FAF7;
+    }
+    .kids-mode .quiz-option:nth-child(3):hover, .kids-mode .quiz-option:nth-child(3).selected {
+      border-color: var(--accent-sky);
+      background: #ECF7FF;
+    }
+    .kids-mode .quiz-option:nth-child(4):hover, .kids-mode .quiz-option:nth-child(4).selected {
+      border-color: var(--accent-gold);
+      background: #FFF9EA;
+    }
+
+    .radio-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .quiz-option.selected .radio-dot {
+      border-color: var(--accent-coral);
+      background: var(--accent-coral);
+    }
+
+    .quiz-option.selected .radio-dot::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    /* Qualitative Action Cards & Tags */
+    .actions-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+
+    @media (min-width: 600px) {
+      .actions-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .action-card {
+      text-align: left;
+      padding: 15px;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+    }
+
+    .action-card:hover {
+      border-color: var(--accent-mint);
+      background: var(--accent-mint-light);
+    }
+
+    .action-card.selected {
+      border-color: var(--accent-mint);
+      background: var(--accent-mint-light);
+    }
+
+    .qual-tag {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--accent-mint-light);
+      color: #0E6E64;
+      white-space: nowrap;
+    }
+
+    .qual-tag.secondary {
+      background: var(--accent-gold-light);
+      color: var(--accent-gold-dark);
+      border: 1px solid #FFE2A3;
+    }
+
+    .demo-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--accent-sky-light);
+      color: #1368A8;
+      border: 1px solid #C8E6FF;
+    }
+
+    /* Filter Chips */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 10px 0 14px;
+    }
+
+    .chip {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--bg-soft);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    .chip.active {
+      background: var(--accent-coral);
+      color: #fff;
+      border-color: var(--accent-coral);
+    }
+
+    /* Diary & Mapping Items */
+    .diary-item {
+      padding: 13px 15px;
+      border-radius: var(--radius);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-color);
+      margin-bottom: 10px;
+    }
+
+    .mapping-card {
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mapping-card.highlight {
+      background: var(--accent-sage-light);
+      border-color: #CBB9FF;
+    }
+
+    /* Modal Overlay */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(30, 36, 59, 0.48);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      max-width: 780px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+      border: 1.5px solid var(--border-color);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .role-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    @media (min-width: 640px) {
+      .role-cards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 820px) {
+      .role-cards-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .role-select-card {
+      text-align: left;
+      padding: 12px;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-main);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .role-select-card:hover {
+      border-color: var(--accent-coral);
+      background: #fff;
+    }
+
+    .role-select-card.active-role {
+      border-color: var(--accent-coral);
+      background: var(--accent-coral-light);
+    }
+
+    /* Toast */
+    .toast-stack {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+      width: calc(100% - 36px);
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--text-main);
+      color: #fff;
+      padding: 11px 15px;
+      border-radius: var(--radius);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.warning {
+      background: var(--accent-coral-dark);
+    }
+
+    /* Footer */
+    .app-footer {
+      background: var(--bg-card);
+      border-top: 1.5px solid var(--border-color);
+      padding: 16px 0;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mt-1 { margin-top: 6px; }
+    .mt-2 { margin-top: 12px; }
+    .mt-3 { margin-top: 16px; }
+    .mb-2 { margin-bottom: 12px; }
+    .mb-3 { margin-bottom: 16px; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .flex-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- Modale Compatta Selezione Profilo e Impostazioni Base (Accesso Libero) -->
+  <div id="role-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="role-modal-title">
+    <div class="modal-box">
+      <div class="flex-between">
+        <div>
+          <span class="eyebrow">Accesso Libero · Senza Registrazione</span>
+          <h2 id="role-modal-title">Scegli profilo e località</h2>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeRoleModal()">✕ Chiudi</button>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 6px;">
+        Scegli il profilo più adatto: per gli Enti e le Organizzazioni non sono previsti test né diario personale, ma Mappatura ed Eventi.
+      </p>
+
+      <div class="role-cards-grid">
+        <button type="button" id="card-preset-6-11" class="role-select-card" onclick="selectModalPreset('student_free', '6-11')">
+          <span class="role-badge free">Studente · 6–11</span>
+          <h3>Studente 6–11 anni</h3>
+          <p style="font-size: 0.75rem; color: var(--text-secondary);">Test illustrato, azioni e mappatura</p>
+        </button>
+
+        <button type="button" id="card-preset-12-18" class="role-select-card" onclick="selectModalPreset('student_free', '12-18')">
+          <span class="role-badge free">Studente · 12–18</span>
+          <h3>Studente 12–18 anni</h3>
+          <p style="font-size: 0.75rem; color: var(--text-secondary);">Test 8 domande, azioni e mappatura</p>
+        </button>
+
+        <button type="button" id="card-preset-adult" class="role-select-card" onclick="selectModalPreset('adult_citizen', '12-18')">
+          <span class="role-badge adult">Adulto / Docente</span>
+          <h3>Docente / Cittadino / Adulto</h3>
+          <p style="font-size: 0.75rem; color: var(--text-secondary);">Test adulti, azioni, mappatura ed eventi</p>
+        </button>
+
+        <button type="button" id="card-preset-org" class="role-select-card" onclick="selectModalPreset('org', '12-18')">
+          <span class="role-badge org">Ente / Associazione</span>
+          <h3>Ente / Organizzazione</h3>
+          <p style="font-size: 0.75rem; color: var(--text-secondary);">Solo Mappatura ed Eventi &amp; Iniziative</p>
+        </button>
+      </div>
+
+      <form id="modal-profile-form" class="card-soft" onsubmit="saveModalProfile(event)">
+        <div class="grid-3">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="modal-name-input" id="modal-name-label" class="form-label">Nome o nickname</label>
+            <input type="text" id="modal-name-input" class="form-control" maxlength="45" required />
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="modal-region-select" class="form-label">Regione</label>
+            <select id="modal-region-select" class="form-control" onchange="onModalRegionChange()"></select>
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="modal-province-select" class="form-label">Provincia</label>
+            <select id="modal-province-select" class="form-control"></select>
+          </div>
+        </div>
+        <div class="flex-between mt-3">
+          <span id="modal-role-note" style="font-size: 0.78rem; color: var(--text-secondary);"></span>
+          <button type="submit" class="btn btn-coral btn-sm">Salva profilo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 1. Topbar Sticky Pulita -->
+  <header class="app-header">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 20c-5.5-3.6-8.5-7.2-8.5-11.2A4.3 4.3 0 0 1 12 6.8a4.3 4.3 0 0 1 8.5 2c0 4-3 7.6-8.5 11.2z" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <span>KindUp</span>
+          <span id="topbar-role-badge" class="role-badge free">Studente · 12–18 anni</span>
+        </div>
+      </div>
+
+      <nav class="topbar-nav" aria-label="Sezioni della pagina">
+        <a href="#sec-test" id="top-link-test" class="nav-pill">
+          <span>Test</span>
+          <span id="top-badge-test" class="nav-badge">8</span>
+        </a>
+        <a href="#sec-actions" id="top-link-actions" class="nav-pill">
+          <span>Azioni</span>
+          <span id="top-badge-actions" class="nav-badge">2</span>
+        </a>
+        <a href="#sec-mapping" class="nav-pill">
+          <span>Mappatura</span>
+        </a>
+        <a href="#sec-events" class="nav-pill">
+          <span>Eventi</span>
+          <span id="top-badge-events" class="nav-badge">4</span>
+        </a>
+      </nav>
+
+      <div class="topbar-actions">
+        <span id="topbar-actor-label" style="font-size: 0.8rem; font-weight: 700; color: var(--text-secondary);">Studente · Milano</span>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="openRoleModal()">Cambia profilo</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content: Impaginazione a Sezioni Chiare ed Essenziali -->
+  <main class="container">
+
+    <!-- 2. Sezione Hero Essenziale e Chiara su Due Colonne -->
+    <section id="sec-hero" class="page-section card hero-card">
+      <div class="grid-2" style="align-items: center;">
+        <div>
+          <span id="hero-eyebrow" class="eyebrow">KindUp · Piccoli gesti, grande slancio</span>
+          <h1 id="hero-title">Il tuo profilo gentile</h1>
+          <p id="hero-desc" style="font-size: 0.92rem; color: var(--text-secondary); margin-top: 8px;">
+            Con KindUp esplori le sfumature quotidiane con un test da 8 domande senza punteggi numerici, annoti azioni gentili e scopri la mappatura in tutta Italia.
+          </p>
+          <div id="hero-cta-row" class="flex-row mt-3">
+            <!-- Popolato da JS -->
+          </div>
+        </div>
+
+        <div class="card-soft" style="background: var(--bg-soft);">
+          <svg class="section-art" viewBox="0 0 600 110" role="img" aria-label="Illustrazione colorata di gentilezza, ascolto e cura">
+            <rect x="0" y="0" width="600" height="110" rx="12" fill="#FFFDF8"/>
+            <circle cx="95" cy="55" r="28" fill="#FFF0EC" stroke="#FF785A" stroke-width="2.5"/>
+            <circle cx="95" cy="48" r="8" fill="#FF785A"/>
+            <path d="M80 71c3-9 9-13 15-13s12 4 15 13" fill="none" stroke="#FF785A" stroke-width="2.8" stroke-linecap="round"/>
+            <line x1="135" y1="55" x2="265" y2="55" stroke="#18A999" stroke-width="3" stroke-dasharray="6 6"/>
+            <circle cx="300" cy="55" r="24" fill="#18A999"/>
+            <path d="M300 65c-8-5-12-10-12-15a6 6 0 0 1 12 0 6 6 0 0 1 12 0c0 5-4 10-12 15z" fill="#FFFFFF"/>
+            <line x1="335" y1="55" x2="465" y2="55" stroke="#FFB732" stroke-width="3" stroke-dasharray="6 6"/>
+            <circle cx="500" cy="55" r="28" fill="#FFF8E6" stroke="#FFB732" stroke-width="2.5"/>
+            <circle cx="500" cy="48" r="8" fill="#FFB732"/>
+            <path d="M485 71c3-9 9-13 15-13s12 4 15 13" fill="none" stroke="#FFB732" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+          <div id="hero-qual-preview">
+            <!-- Anteprima qualitativa senza punteggi numerici -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Sezione Test Iniziale (8 domande, risposte sfumate, senza punteggi numerici) -->
+    <section id="sec-test" class="page-section card">
+      <div id="test-org-box" class="hidden">
+        <span class="eyebrow">Profilo Ente / Organizzazione / Associazione</span>
+        <h2>Test individuale non previsto per questo profilo</h2>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 6px;">
+          Il test su situazioni quotidiane è dedicato a studenti (6–11 e 12–18 anni), docenti, cittadini e adulti. Puoi consultare la <strong>Mappatura dei Profili</strong> e gestire <strong>Eventi e Iniziative</strong>.
+        </p>
+      </div>
+
+      <div id="test-person-box">
+        <!-- Disegno SVG giocoso dedicato ai bambini 6-11 anni -->
+        <svg id="test-art-kids" class="section-art kids-art hidden" viewBox="0 0 640 120" role="img" aria-label="Disegno colorato con animaletto, stella e matite per la fascia 6-11 anni">
+          <path d="M55 96 A75 56 0 0 1 205 96" fill="none" stroke="#FF785A" stroke-width="5" stroke-linecap="round"/>
+          <path d="M66 96 A64 47 0 0 1 194 96" fill="none" stroke="#FFB732" stroke-width="5" stroke-linecap="round"/>
+          <path d="M77 96 A53 38 0 0 1 183 96" fill="none" stroke="#18A999" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="290" cy="34" r="9" fill="#FFB732"/>
+          <circle cx="318" cy="34" r="9" fill="#FFB732"/>
+          <circle cx="304" cy="56" r="22" fill="#FFD478" stroke="#9A6300" stroke-width="2"/>
+          <circle cx="297" cy="52" r="2.8" fill="#1E243B"/>
+          <circle cx="311" cy="52" r="2.8" fill="#1E243B"/>
+          <path d="M298 62q6 5 12 0" fill="none" stroke="#D95336" stroke-width="2.4" stroke-linecap="round"/>
+          <polygon points="435,20 441,34 457,36 445,46 448,62 435,54 422,62 425,46 413,36 429,34" fill="#FF785A" stroke="#D95336" stroke-width="2"/>
+          <rect x="505" y="36" width="52" height="14" rx="4" fill="#18A999" stroke="#0E6E64" stroke-width="2"/>
+          <polygon points="557,36 572,43 557,50" fill="#FFE09E" stroke="#9A6300" stroke-width="2"/>
+        </svg>
+
+        <div class="flex-between">
+          <div>
+            <span id="test-eyebrow" class="eyebrow">Test Iniziale · 8 Domande</span>
+            <h2 id="test-heading">Situazioni quotidiane e risposte sfumate</h2>
+          </div>
+          <div class="flex-row">
+            <button type="button" id="btn-toggle-quiz" class="btn btn-coral btn-sm" onclick="toggleQuizMode()">Avvia / Compila 8 domande</button>
+          </div>
+        </div>
+        <p id="test-sub" style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 5px;">
+          Risposte sfumate senza punteggi numerici: osserva come ti muovi nelle situazioni di tutti i giorni.
+        </p>
+
+        <!-- Giudizio Qualitativo Risultante -->
+        <div id="test-judgment-card" class="card-soft mt-3" style="background: var(--accent-mint-light); border-color: #B7EAE1;">
+          <div class="flex-between">
+            <span style="font-size: 0.74rem; font-weight: 800; color: #0E6E64; text-transform: uppercase;">Giudizio Qualitativo</span>
+            <span id="test-target-pill" class="qual-tag">Studente · 12–18 anni</span>
+          </div>
+          <h3 id="judgment-profile-title" style="font-size: 1.2rem; color: var(--text-main); margin-top: 4px;">Ascolto Attento e Presenza</h3>
+          <p id="judgment-profile-text" style="font-size: 0.88rem; color: var(--text-main); margin-top: 6px;"></p>
+          <div id="judgment-nuances" class="flex-row mt-2"></div>
+          <ul id="judgment-tips" style="margin-top: 10px; padding-left: 18px; font-size: 0.83rem; color: var(--text-secondary);"></ul>
+        </div>
+
+        <!-- Quiz Interattivo 8 Domande -->
+        <div id="test-interactive-box" class="card-soft hidden mt-3" style="background: #FFFFFF;">
+          <div class="flex-between" style="font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">
+            <span id="quiz-step-label">Domanda 1 di 8</span>
+            <span id="quiz-context-label" style="color: var(--accent-coral-dark);">Contesto</span>
+          </div>
+          <div class="progress-track mb-3">
+            <div id="quiz-progress-fill" class="progress-fill" style="width: 12.5%;"></div>
+          </div>
+
+          <h3 id="quiz-question-text" style="margin-bottom: 12px;">Domanda...</h3>
+          <div id="quiz-options-list" role="radiogroup"></div>
+
+          <div class="flex-between mt-3">
+            <button type="button" id="quiz-prev-btn" class="btn btn-secondary btn-sm" onclick="prevQuizStep()">← Precedente</button>
+            <div class="flex-row">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleQuizMode(false)">Chiudi</button>
+              <button type="button" id="quiz-next-btn" class="btn btn-primary btn-sm" onclick="nextQuizStep()" disabled>Avanti →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Sezione Azioni Gentili (Diario Qualitativo, Senza Punteggi) -->
+    <section id="sec-actions" class="page-section card">
+      <div class="flex-between mb-2">
+        <div>
+          <span class="eyebrow">Diario Qualitativo · Senza Punteggi</span>
+          <h2>Azioni gentili quotidiane</h2>
+        </div>
+        <span id="actions-total-badge" class="qual-tag">2 azioni registrate</span>
+      </div>
+
+      <div id="actions-org-box" class="card-soft hidden" style="background: var(--accent-sage-light); border-color: #D7C9FF;">
+        <p style="font-size: 0.86rem; color: var(--text-main);">
+          Il diario personale delle azioni gentili non si applica al profilo <strong>Ente / Organizzazione / Associazione</strong>: utilizza la sezione <strong>Eventi e Iniziative</strong> qui sotto per promuovere attività sul territorio.
+        </p>
+      </div>
+
+      <div id="actions-person-box" class="grid-2" style="align-items: start;">
+        <form id="action-log-form" class="card-soft" onsubmit="handleAddAction(event)">
+          <div class="form-group">
+            <label for="action-cat-select" class="form-label">Categoria qualitativa</label>
+            <select id="action-cat-select" class="form-control">
+              <option value="Ascolto & Vicinanza">Ascolto &amp; Vicinanza</option>
+              <option value="Cura & Spazi">Cura &amp; Spazi</option>
+              <option value="Collaborazione & Inclusione">Collaborazione &amp; Inclusione</option>
+              <option value="Gestione Pacata">Gestione Pacata</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="action-desc-input" class="form-label">Descrizione breve dell’azione gentile</label>
+            <textarea id="action-desc-input" class="form-control" rows="2" maxlength="200" required placeholder="Cosa hai fatto o osservato oggi?"></textarea>
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label for="action-place-input" class="form-label">Luogo / Provincia (opzionale, ereditato dal profilo)</label>
+            <input type="text" id="action-place-input" class="form-control" maxlength="60" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Registra azione gentile</button>
+        </form>
+
+        <div id="actions-diary-list">
+          <!-- Popolato da JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Sezione Mappatura dei Profili Gentili (Tutta Italia: Regione + Provincia) -->
+    <section id="sec-mapping" class="page-section card">
+      <div class="flex-between">
+        <div>
+          <span class="eyebrow">KindUp Italia · Profili Qualitativi</span>
+          <h2>Mappatura dei Profili Gentili</h2>
+        </div>
+        <span class="demo-tag">Dati dimostrativi + tuo profilo</span>
+      </div>
+
+      <div class="grid-3 mt-3 mb-3">
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="map-type-filter" class="form-label">Tipo profilo</label>
+          <select id="map-type-filter" class="form-control" onchange="renderMappingSection()">
+            <option value="all">Tutti i profili</option>
+            <option value="student_free">Studente (6–11 / 12–18)</option>
+            <option value="adult_citizen">Docente / Cittadino / Adulto</option>
+            <option value="org">Ente / Organizzazione / Associazione</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="map-region-filter" class="form-label">Regione</label>
+          <select id="map-region-filter" class="form-control" onchange="onMapRegionChange()"></select>
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="map-province-filter" class="form-label">Provincia</label>
+          <select id="map-province-filter" class="form-control" onchange="renderMappingSection()"></select>
+        </div>
+      </div>
+
+      <div id="mapping-cards-grid" class="grid-3">
+        <!-- Popolato da JS -->
+      </div>
+    </section>
+
+    <!-- 6. Sezione Eventi e Iniziative -->
+    <section id="sec-events" class="page-section card">
+      <div class="flex-between">
+        <div>
+          <span class="eyebrow">Scuole e Territori · #KindUp</span>
+          <h2>Eventi e Iniziative</h2>
+        </div>
+        <button type="button" id="btn-toggle-event-form" class="btn btn-coral btn-sm" onclick="toggleEventForm()">+ Nuova iniziativa</button>
+      </div>
+
+      <div class="grid-3 mt-3 mb-2">
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="ev-region-filter" class="form-label">Regione</label>
+          <select id="ev-region-filter" class="form-control" onchange="onEventRegionChange()"></select>
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="ev-province-filter" class="form-label">Provincia</label>
+          <select id="ev-province-filter" class="form-control" onchange="renderEventsSection()"></select>
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label">Tipologia</label>
+          <div class="chip-group" style="margin: 0;" role="tablist" aria-label="Filtra iniziative per tipologia">
+            <button type="button" class="chip active" data-evtype="all" onclick="setEventTypeFilter('all')">Tutte</button>
+            <button type="button" class="chip" data-evtype="Scolastica" onclick="setEventTypeFilter('Scolastica')">Scolastica</button>
+            <button type="button" class="chip" data-evtype="Territoriale" onclick="setEventTypeFilter('Territoriale')">Territoriale</button>
+            <button type="button" class="chip" data-evtype="Laboratorio" onclick="setEventTypeFilter('Laboratorio')">Laboratorio</button>
+            <button type="button" class="chip" data-evtype="Incontro" onclick="setEventTypeFilter('Incontro')">Incontro</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form leggero per aggiungere iniziativa (Adulto/Docente/Cittadino o Ente/Organizzazione) -->
+      <div id="event-form-box" class="card-soft hidden mb-3" style="background: var(--bg-soft);">
+        <!-- Popolato da JS -->
+      </div>
+
+      <div id="events-grid" class="grid-2 mt-2">
+        <!-- Popolato da JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 7. Footer Essenziale -->
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>KindUp</strong> · Piccoli gesti, grande slancio · Accesso libero senza registrazione · I tuoi dati restano salvati in locale nel browser (`localStorage`) · Alcuni profili ed eventi sono esempi dimostrativi.
+      </div>
+      <div class="flex-row">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="openRoleModal()">Cambia profilo</button>
+        <button type="button" id="btn-reset-demo" class="btn btn-secondary btn-sm" onclick="handleResetDemoClick()">Ripristina dati demo</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ==================== REGIONI E PROVINCE D'ITALIA ====================
+    const ITALY_REGIONS_PROVINCES = {
+      'Abruzzo': ['Chieti', 'L’Aquila', 'Pescara', 'Teramo'],
+      'Basilicata': ['Matera', 'Potenza'],
+      'Calabria': ['Catanzaro', 'Cosenza', 'Crotone', 'Reggio Calabria', 'Vibo Valentia'],
+      'Campania': ['Avellino', 'Benevento', 'Caserta', 'Napoli', 'Salerno'],
+      'Emilia-Romagna': ['Bologna', 'Ferrara', 'Forlì-Cesena', 'Modena', 'Parma', 'Piacenza', 'Ravenna', 'Reggio Emilia', 'Rimini'],
+      'Friuli-Venezia Giulia': ['Gorizia', 'Pordenone', 'Trieste', 'Udine'],
+      'Lazio': ['Frosinone', 'Latina', 'Rieti', 'Roma', 'Viterbo'],
+      'Liguria': ['Genova', 'Imperia', 'La Spezia', 'Savona'],
+      'Lombardia': ['Bergamo', 'Brescia', 'Como', 'Cremona', 'Lecco', 'Lodi', 'Mantova', 'Milano', 'Monza e della Brianza', 'Pavia', 'Sondrio', 'Varese'],
+      'Marche': ['Ancona', 'Ascoli Piceno', 'Fermo', 'Macerata', 'Pesaro e Urbino'],
+      'Molise': ['Campobasso', 'Isernia'],
+      'Piemonte': ['Alessandria', 'Asti', 'Biella', 'Cuneo', 'Novara', 'Torino', 'Verbano-Cusio-Ossola', 'Vercelli'],
+      'Puglia': ['Bari', 'Barletta-Andria-Trani', 'Brindisi', 'Foggia', 'Lecce', 'Taranto'],
+      'Sardegna': ['Cagliari', 'Nuoro', 'Oristano', 'Sassari', 'Sud Sardegna'],
+      'Sicilia': ['Agrigento', 'Caltanissetta', 'Catania', 'Enna', 'Messina', 'Palermo', 'Ragusa', 'Siracusa', 'Trapani'],
+      'Toscana': ['Arezzo', 'Firenze', 'Grosseto', 'Livorno', 'Lucca', 'Massa-Carrara', 'Pisa', 'Pistoia', 'Prato', 'Siena'],
+      'Trentino-Alto Adige': ['Bolzano', 'Trento'],
+      'Umbria': ['Perugia', 'Terni'],
+      'Valle d’Aosta': ['Aosta'],
+      'Veneto': ['Belluno', 'Padova', 'Rovigo', 'Treviso', 'Venezia', 'Verona', 'Vicenza']
+    };
+
+    const ALL_REGIONS = Object.keys(ITALY_REGIONS_PROVINCES);
+
+    function populateRegionSelect(selectEl, selectedRegion, includeAll) {
+      if (!selectEl) return;
+      const html = [];
+      if (includeAll) {
+        html.push(`<option value="all"${selectedRegion === 'all' ? ' selected' : ''}>Tutte le regioni</option>`);
+      }
+      ALL_REGIONS.forEach(reg => {
+        html.push(`<option value="${escapeHtml(reg)}"${reg === selectedRegion ? ' selected' : ''}>${escapeHtml(reg)}</option>`);
+      });
+      selectEl.innerHTML = html.join('');
+    }
+
+    function populateProvinceSelect(selectEl, regionValue, selectedProvince, includeAll) {
+      if (!selectEl) return;
+      const html = [];
+      if (includeAll) {
+        html.push(`<option value="all"${selectedProvince === 'all' ? ' selected' : ''}>Tutte le province</option>`);
+      }
+      if (regionValue && regionValue !== 'all' && ITALY_REGIONS_PROVINCES[regionValue]) {
+        ITALY_REGIONS_PROVINCES[regionValue].forEach(prov => {
+          html.push(`<option value="${escapeHtml(prov)}"${prov === selectedProvince ? ' selected' : ''}>${escapeHtml(prov)}</option>`);
+        });
+      }
+      selectEl.innerHTML = html.join('');
+    }
+
+    // ==================== PROFILI QUALITATIVI & TEST 8 DOMANDE ====================
+    const STORAGE_KEY = 'kindup_italia_sezioni_v1';
+
+    const GENTLE_PROFILES = {
+      ascolto: {
+        id: 'ascolto',
+        title: 'Ascolto Attento e Presenza',
+        tag: 'Ascolto & Vicinanza',
+        description: 'Cogli le emozioni e i bisogni non detti, offrendo ascolto calmo e presenza rispettosa senza fretta di giudicare.',
+        tips: [
+          'Mantieni uno spazio d’ascolto sereno anche quando gli altri cercano subito una soluzione.',
+          'Condividi la tua attenzione con piccoli gesti concreti nella classe, nel gruppo o nel quartiere.'
+        ]
+      },
+      cura: {
+        id: 'cura',
+        title: 'Cura Quotidiana e Spazi Condivisi',
+        tag: 'Cura & Spazi',
+        description: 'Presti attenzione all’ordine, alla cura degli ambienti comuni e alla continuità dei gesti che fanno stare bene tutti.',
+        tips: [
+          'Coinvolgi chi ti sta intorno nella cura degli spazi condivisi senza farne un peso per pochi.',
+          'Valorizza anche i piccoli cambiamenti duraturi negli ambienti che frequenti ogni giorno.'
+        ]
+      },
+      comunita: {
+        id: 'comunita',
+        title: 'Tessitore di Comunità e Inclusione',
+        tag: 'Collaborazione & Inclusione',
+        description: 'Avvicini persone diverse, favorisci l’inclusione di chi è ai margini e costruisci legami tra scuola, famiglia e territorio.',
+        tips: [
+          'Aiuta chi arriva in un nuovo gruppo o iniziativa a trovare subito un punto d’appoggio.',
+          'Collega idee e persone del territorio per iniziative aperte e partecipate.'
+        ]
+      },
+      pacata: {
+        id: 'pacata',
+        title: 'Gestione Pacata e Iniziativa',
+        tag: 'Gestione Pacata',
+        description: 'Sai sciogliere le tensioni con equilibrio e fare il primo passo in modo chiaro quando serve sbloccare una situazione.',
+        tips: [
+          'Abbina il tuo slancio propositivo all’ascolto dei tempi di chi è più riflessivo.',
+          'Usa la calma per chiarire i malintesi prima che diventino distanze.'
+        ]
+      }
+    };
+
+    const TEST_BY_TARGET = {
+      '6-11': {
+        label: 'Studente · 6–11 anni',
+        eyebrow: 'Test Iniziale · 8 Storie per Bambini (6–11 anni)',
+        heading: '8 avventure di gentilezza a scuola e nel gioco',
+        sub: 'Scegli la risposta che ti somiglia di più: non ci sono punti né voti, solo modi diversi di voler bene e aiutare.',
+        questions: [
+          {
+            context: 'A scuola · Durante il gioco',
+            question: 'Un compagno resta fermo in disparte e vorrebbe giocare con voi ma non sa come chiedere. Cosa fai?',
+            options: [
+              { text: 'Gli chiedo con dolcezza cosa gli va di fare e lo ascolto.', profile: 'ascolto' },
+              { text: 'Sistemo i giochi o i colori così c’è posto anche per lui.', profile: 'cura' },
+              { text: 'Lo presento agli altri amici così gioca subito con noi.', profile: 'comunita' },
+              { text: 'Propongo una regola facile per far entrare tutti a turno.', profile: 'pacata' }
+            ]
+          },
+          {
+            context: 'In aula · Fine attività',
+            question: 'Finisce il laboratorio e sul tavolo ci sono matite, forbici e fogli sparsi.',
+            options: [
+              { text: 'Guardo se qualcuno è in difficoltà o è rimasto indietro prima di andare.', profile: 'ascolto' },
+              { text: 'Rimettiamo tutto al proprio posto così l’aula resta pulita e ordinata.', profile: 'cura' },
+              { text: 'Chiamo due compagni per fare squadre veloci e riordinare insieme.', profile: 'comunita' },
+              { text: 'Comincio subito a raccogliere i fogli per dare una mano.', profile: 'pacata' }
+            ]
+          },
+          {
+            context: 'Al parco o per strada',
+            question: 'Vicino casa o al parco vedi qualcuno che ha fatto cadere le sue cose o cerca una strada.',
+            options: [
+              { text: 'Mi avvicino con calma e gli chiedo se ha bisogno di aiuto.', profile: 'ascolto' },
+              { text: 'Raccolgo con cura quello che è caduto e glielo porgo.', profile: 'cura' },
+              { text: 'Se serve, chiamo un adulto o un vicino per aiutarlo.', profile: 'comunita' },
+              { text: 'Gli indico subito la direzione con gentilezza.', profile: 'pacata' }
+            ]
+          },
+          {
+            context: 'Tra amici · Piccoli litigi',
+            question: 'Due amici litigano perché vogliono entrambi lo stesso gioco o lo stesso posto.',
+            options: [
+              { text: 'Ascolto tutti e due per capire cosa li ha fatti arrabbiare.', profile: 'ascolto' },
+              { text: 'Propongo di fare a turno o di usare il gioco insieme.', profile: 'cura' },
+              { text: 'Li aiuto a fare pace trovando un gioco che piaccia a entrambi.', profile: 'comunita' },
+              { text: 'Propongo con calma un’idea nuova per fare pace.', profile: 'pacata' }
+            ]
+          },
+          {
+            context: 'Nuovo compagno in classe',
+            question: 'Arriva una nuova bambina o un nuovo bambino in classe e non conosce nessuno.',
+            options: [
+              { text: 'Mi siedo vicino e gli chiedo quali cose gli piacciono.', profile: 'ascolto' },
+              { text: 'Le mostro dove si mettono zaino, merenda e quaderni.', profile: 'cura' },
+              { text: 'La faccio giocare con il nostro gruppo così si sente benvenuta.', profile: 'comunita' },
+              { text: 'La invito subito a fare merenda insieme.', profile: 'pacata' }
+            ]
+          },
+          {
+            context: 'A casa · In famiglia',
+            question: 'A casa chi si occupa di te è stanco dopo una giornata lunga.',
+            options: [
+              { text: 'Chiedo come è andata e le sto vicino con affetto.', profile: 'ascolto' },
+              { text: 'Riordino la mia stanza o sparecchio senza farmelo dire.', profile: 'cura' },
+              { text: 'Cerco di portare un po’ di allegria in casa con un disegno o una parola.', profile: 'comunita' },
+              { text: 'Propongo subito un piccolo aiuto, come portare l’acqua a tavola.', profile: 'pacata' }
+            ]
+          },
+          {
+            context: 'Festa o iniziativa del quartiere',
+            question: 'Nel tuo quartiere o a scuola organizzano una giornata per curare il giardino o fare una raccolta.',
+            options: [
+              { text: 'Ascolto chi ha più bisogno o chi si sente un po’ timido.', profile: 'ascolto' },
+              { text: 'Curo bene le piante, i cartelli o gli spazi comuni.', profile: 'cura' },
+              { text: 'Invito amici e familiari a partecipare tutti insieme.', profile: 'comunita' },
+              { text: 'Faccio subito il primo passo per dare una mano.', profile: 'pacata' }
+            ]
+          },
+          {
+            context: 'Quando capita una svista',
+            question: 'Senza volerlo fai cadere qualcosa o dici una parola brusca a un amico.',
+            options: [
+              { text: 'Chiedo scusa con sincerità e guardo come si sente.', profile: 'ascolto' },
+              { text: 'Sistemo subito quello che è successo e sto più attento.', profile: 'cura' },
+              { text: 'Chiarisco subito per tornare amici come prima.', profile: 'comunita' },
+              { text: 'Rimedio con calma senza scappare o arrabbiarmi.', profile: 'pacata' }
+            ]
+          }
+        ]
+      },
+      '12-18': {
+        label: 'Studente · 12–18 anni',
+        eyebrow: 'Test Iniziale · 8 Domande (12–18 anni)',
+        heading: 'Scuola, gruppo, social e territorio: le tue sfumature',
+        sub: '8 situazioni quotidiane con risposte sfumate e giudizio qualitativo, senza punteggi né classifiche.',
+        questions: [
+          {
+            context: 'Scuola · Lavoro di gruppo',
+            question: 'In un lavoro di gruppo un compagno ha un’idea valida ma esita a dirla per timore di essere criticato.',
+            options: [
+              { text: 'Gli chiedo con calma come la vede, ascoltandolo senza metterlo a disagio.', profile: 'ascolto' },
+              { text: 'Sistemo appunti e scaletta così l’idea trova uno spazio ordinato.', profile: 'cura' },
+              { text: 'Lo metto in dialogo con il gruppo valorizzando il suo contributo.', profile: 'comunita' },
+              { text: 'Propongo con serenità una bozza aperta invitandolo a integrarla.', profile: 'pacata' }
+            ]
+          },
+          {
+            context: 'Spazi scolastici · Aula e corridoi',
+            question: 'Dopo una ricreazione o un’assemblea, l’aula o uno spazio comune resta disordinato.',
+            options: [
+              { text: 'Verifico prima che nessuno sia rimasto in difficoltà o teso.', profile: 'ascolto' },
+              { text: 'Riordino banchi, sedie e carte lasciando lo spazio curato.', profile: 'cura' },
+              { text: 'Coinvolgo chi è vicino per sistemare insieme in pochi minuti.', profile: 'comunita' },
+              { text: 'Inizio con calma a rimettere in ordine per dare il via.', profile: 'pacata' }
+            ]
+          },
+          {
+            context: 'Social & Chat di classe',
+            question: 'In una chat di gruppo nasce un malinteso o un commento rischia di ferire qualcuno.',
+            options: [
+              { text: 'Scrivo con attenzione a chi ha subìto il commento per capire come sta.', profile: 'ascolto' },
+              { text: 'Riporto il messaggio sui fatti chiari per evitare fraintendimenti.', profile: 'cura' },
+              { text: 'Intervengo per riavvicinare le persone e ricucire il clima del gruppo.', profile: 'comunita' },
+              { text: 'Propongo con calma un chiarimento diretto per chiudere la tensione.', profile: 'pacata' }
+            ]
+          },
+          {
+            context: 'Territorio & Quartiere',
+            question: 'Nel tuo quartiere noti una persona anziana o un visitatore che sembra disorientato.',
+            options: [
+              { text: 'Mi avvicino con tono calmo e chiedo se ha bisogno di fermarsi o orientarsi.', profile: 'ascolto' },
+              { text: 'Lo accompagno fino a un punto comodo o al luogo che cerca.', profile: 'cura' },
+              { text: 'Se serve, lo metto in contatto con chi conosce bene quel luogo.', profile: 'comunita' },
+              { text: 'Gli indico con chiarezza la strada o l’orario utile.', profile: 'pacata' }
+            ]
+          },
+          {
+            context: 'Nuovi arrivi a scuola o nello sport',
+            question: 'Una studentessa o uno studente nuovo entra nella classe o nella squadra.',
+            options: [
+              { text: 'Le dedico ascolto sincero per capire come sta vivendo l’inizio.', profile: 'ascolto' },
+              { text: 'Le spiego in modo chiaro orari, spazi e abitudini pratiche.', profile: 'cura' },
+              { text: 'La presento ad altri compagni per favorire l’inserimento.', profile: 'comunita' },
+              { text: 'La invito con semplicità a fare una pausa o due chiacchiere.', profile: 'pacata' }
+            ]
+          },
+          {
+            context: 'Casa & Ritmi quotidiani',
+            question: 'A casa la giornata è faticosa tra studio, lavoro e impegni.',
+            options: [
+              { text: 'Ascolto chi ha bisogno di parlare senza sminuire.', profile: 'ascolto' },
+              { text: 'Faccio un gesto pratico di cura, come riordinare o occuparmi di un compito.', profile: 'cura' },
+              { text: 'Cerco di favorire un momento di dialogo tranquillo in famiglia.', profile: 'comunita' },
+              { text: 'Propongo con calma un modo per alleggerire la serata.', profile: 'pacata' }
+            ]
+          },
+          {
+            context: 'Iniziative scolastiche o locali',
+            question: 'Viene lanciata un’iniziativa per la cura di un parco, la solidarietà o la cultura.',
+            options: [
+              { text: 'Osservo chi rischia di restare escluso e quali bisogni sono più urgenti.', profile: 'ascolto' },
+              { text: 'Mi dedico con cura ai materiali, agli spazi o alla continuità.', profile: 'cura' },
+              { text: 'Coinvolgo altre classi, amici o gruppi del territorio.', profile: 'comunita' },
+              { text: 'Prendo l’iniziativa per fare un primo passo concreto.', profile: 'pacata' }
+            ]
+          },
+          {
+            context: 'Di fronte a una disattenzione',
+            question: 'Ti accorgi di aver risposto con fretta o di aver mancato un piccolo impegno.',
+            options: [
+              { text: 'Ascolto come l’altra persona ha vissuto quel momento.', profile: 'ascolto' },
+              { text: 'Rimedio con cura e riorganizzo ciò che serve.', profile: 'cura' },
+              { text: 'Chiarisco apertamente con il gruppo per mantenere fiducia.', profile: 'comunita' },
+              { text: 'Mi attivo con serenità per rimediare subito.', profile: 'pacata' }
+            ]
+          }
+        ]
+      },
+      'adult': {
+        label: 'Docente / Cittadino / Adulto',
+        eyebrow: 'Test Iniziale · 8 Domande (Adulti, Docenti e Cittadini)',
+        heading: 'Lavoro, città, educazione e vita quotidiana',
+        sub: '8 situazioni sfumate per riflettere sul proprio stile relazionale e civico senza punteggi numerici.',
+        questions: [
+          {
+            context: 'Lavoro & Educazione',
+            question: 'In una riunione, in consiglio di classe o in team una persona solleva una perplessità poco condivisa.',
+            options: [
+              { text: 'Ascolto con attenzione il punto di vista prima di esprimere valutazioni.', profile: 'ascolto' },
+              { text: 'Sistemo i dati o i passaggi operativi per esaminarlo con chiarezza.', profile: 'cura' },
+              { text: 'Favorisco il confronto tra chi ha sensibilità diverse sul tema.', profile: 'comunita' },
+              { text: 'Propongo con equilibrio un passo concreto per verificarlo.', profile: 'pacata' }
+            ]
+          },
+          {
+            context: 'Spazi educativi & Luoghi comuni',
+            question: 'In un luogo condiviso (aula, ufficio, cortile, biblioteca) noti tensioni o incuria.',
+            options: [
+              { text: 'Cerco di comprendere cosa sta affaticando chi vive quello spazio.', profile: 'ascolto' },
+              { text: 'Intervengo sulla cura concreta dell’ambiente per renderlo più vivibile.', profile: 'cura' },
+              { text: 'Coinvolgo persone e gruppi che frequentano il luogo per una cura comune.', profile: 'comunita' },
+              { text: 'Avvio con calma una piccola azione per migliorare il clima.', profile: 'pacata' }
+            ]
+          },
+          {
+            context: 'Città & Vicinato',
+            question: 'Nel tuo quartiere o comune noti una persona anziana, sola o in difficoltà.',
+            options: [
+              { text: 'Offro ascolto e vicinanza rispettosa, lasciando all’altro i suoi tempi.', profile: 'ascolto' },
+              { text: 'Do un aiuto pratico su commissioni o bisogni concreti.', profile: 'cura' },
+              { text: 'Attivo una rete di prossimità con vicini, scuole o associazioni locali.', profile: 'comunita' },
+              { text: 'Propongo con semplicità un supporto chiaro e immediato.', profile: 'pacata' }
+            ]
+          },
+          {
+            context: 'Confronto & Mediazione',
+            question: 'Durante un confronto in famiglia o nella comunità il tono rischia di irrigidirsi.',
+            options: [
+              { text: 'Colgo le preoccupazioni sottostanti per abbassare la tensione.', profile: 'ascolto' },
+              { text: 'Riporto ordine sugli elementi essenziali per restare comprensibili.', profile: 'cura' },
+              { text: 'Cerco un terreno comune che avvicini posizioni distanti.', profile: 'comunita' },
+              { text: 'Suggerisco con pacatezza un modo pratico per sbloccare il dialogo.', profile: 'pacata' }
+            ]
+          },
+          {
+            context: 'Accoglienza',
+            question: 'Una persona o una famiglia si inserisce per la prima volta in una scuola, un lavoro o un gruppo.',
+            options: [
+              { text: 'Dedico ascolto per capire come sta vivendo l’inserimento.', profile: 'ascolto' },
+              { text: 'Fornisco indicazioni chiare su strumenti, spazi e riferimenti.', profile: 'cura' },
+              { text: 'La metto in relazione con altre persone del contesto.', profile: 'comunita' },
+              { text: 'Propongo con naturalezza un primo momento di incontro.', profile: 'pacata' }
+            ]
+          },
+          {
+            context: 'Vita familiare',
+            question: 'In famiglia i ritmi si fanno stretti e cresce la fatica quotidiana.',
+            options: [
+              { text: 'Ascolto chi ha bisogno di sfogarsi senza minimizzare.', profile: 'ascolto' },
+              { text: 'Assumo con continuità parti pratiche della cura domestica.', profile: 'cura' },
+              { text: 'Promuovo un confronto sereno per riequilibrare gli impegni.', profile: 'comunita' },
+              { text: 'Prendo con calma l’iniziativa per alleggerire un impegno.', profile: 'pacata' }
+            ]
+          },
+          {
+            context: 'Cittadinanza & Territorio',
+            question: 'Si presenta l’occasione di sostenere o promuovere un’iniziativa educativa o civica sul territorio.',
+            options: [
+              { text: 'Parto dall’ascolto delle esigenze reali delle persone del luogo.', profile: 'ascolto' },
+              { text: 'Curo la qualità, l’organizzazione e la continuità nel tempo.', profile: 'cura' },
+              { text: 'Metto in dialogo scuole, cittadini, associazioni ed enti locali.', profile: 'comunita' },
+              { text: 'Faccio il primo passo per dare concretezza alla proposta.', profile: 'pacata' }
+            ]
+          },
+          {
+            context: 'Riparazione',
+            question: 'Ti accorgi di aver agito con fretta o di aver trascurato una relazione:',
+            options: [
+              { text: 'Ascolto l’effetto che il mio gesto ha avuto sull’altra persona.', profile: 'ascolto' },
+              { text: 'Riparo con cura ciò che è possibile sistemare.', profile: 'cura' },
+              { text: 'Chiarisco apertamente con il gruppo per preservare la fiducia.', profile: 'comunita' },
+              { text: 'Rimedio con calma e concretezza senza indugi.', profile: 'pacata' }
+            ]
+          }
+        ]
+      }
+    };
+
+    // ==================== DATI DIMOSTRATIVI (TUTTA ITALIA) ====================
+    const DEMO_MAPPING_PROFILES = [
+      {
+        id: 'mp-1',
+        name: 'Classe 4A · Primaria del Sole',
+        roleType: 'student_free',
+        roleLabel: 'Studente · 6–11 anni',
+        region: 'Lombardia',
+        province: 'Milano',
+        profileId: 'ascolto',
+        note: 'Esempio dimostrativo: cerchio dell’ascolto e accoglienza reciproca durante i giochi in cortile.',
+        isDemo: true
+      },
+      {
+        id: 'mp-2',
+        name: 'Gruppo Aula Aperta · Liceo',
+        roleType: 'student_free',
+        roleLabel: 'Studente · 12–18 anni',
+        region: 'Emilia-Romagna',
+        province: 'Bologna',
+        profileId: 'cura',
+        note: 'Esempio dimostrativo: cura condivisa degli spazi di studio e scambio appunti tra studenti.',
+        isDemo: true
+      },
+      {
+        id: 'mp-3',
+        name: 'Elena R. · Insegnante & Quartiere',
+        roleType: 'adult_citizen',
+        roleLabel: 'Docente / Cittadino / Adulto',
+        region: 'Lazio',
+        province: 'Roma',
+        profileId: 'comunita',
+        note: 'Esempio dimostrativo: promozione di laboratori civici tra scuola, famiglie e realtà locali.',
+        isDemo: true
+      },
+      {
+        id: 'mp-4',
+        name: 'Associazione Ponti di Quartiere',
+        roleType: 'org',
+        roleLabel: 'Ente / Organizzazione / Associazione',
+        region: 'Campania',
+        province: 'Napoli',
+        profileId: 'comunita',
+        note: 'Esempio dimostrativo: rete territoriale per iniziative di vicinato, lettura e cura degli spazi.',
+        isDemo: true
+      },
+      {
+        id: 'mp-5',
+        name: 'Stefano M. · Cittadino Attivo',
+        roleType: 'adult_citizen',
+        roleLabel: 'Docente / Cittadino / Adulto',
+        region: 'Piemonte',
+        province: 'Torino',
+        profileId: 'pacata',
+        note: 'Esempio dimostrativo: mediazione serena nei gruppi locali e supporto a iniziative giovanili.',
+        isDemo: true
+      },
+      {
+        id: 'mp-6',
+        name: 'Fondazione Orti & Comunità',
+        roleType: 'org',
+        roleLabel: 'Ente / Organizzazione / Associazione',
+        region: 'Toscana',
+        province: 'Firenze',
+        profileId: 'cura',
+        note: 'Esempio dimostrativo: progetti di cura degli spazi verdi condivisi e incontri aperti sul territorio.',
+        isDemo: true
+      }
+    ];
+
+    const INITIAL_EVENTS = [
+      {
+        id: 'ev-1',
+        title: 'Cortili Aperti e Biblioteca di Classe',
+        type: 'Scolastica',
+        region: 'Emilia-Romagna',
+        province: 'Bologna',
+        dateLabel: 'Sabato · 09:30',
+        organizer: 'Comunità Scolastica Locale (Esempio)',
+        description: 'Mattinata dedicata alla cura degli spazi scolastici, condivisione di libri e ascolto tra studenti e famiglie.',
+        isDemo: true
+      },
+      {
+        id: 'ev-2',
+        title: 'Passeggiata di Vicinato e Panchine Condivise',
+        type: 'Territoriale',
+        region: 'Lombardia',
+        province: 'Milano',
+        dateLabel: 'Giovedì · 17:00',
+        organizer: 'Associazione Vicini & Rete (Esempio)',
+        description: 'Incontro nel quartiere per conoscere le realtà locali e costruire reti di attenzione reciproca.',
+        isDemo: true
+      },
+      {
+        id: 'ev-3',
+        title: 'Laboratorio: Parole che Uniscono e Ascolto',
+        type: 'Laboratorio',
+        region: 'Lazio',
+        province: 'Roma',
+        dateLabel: 'Mercoledì · 16:30',
+        organizer: 'Spazio Educativo Civico (Esempio)',
+        description: 'Laboratorio pratico su comunicazione rispettosa, cura dei gruppi e gestione pacata dei conflitti.',
+        isDemo: true
+      },
+      {
+        id: 'ev-4',
+        title: 'Incontro Pubblico: Scuole e Territori Gentili',
+        type: 'Incontro',
+        region: 'Campania',
+        province: 'Napoli',
+        dateLabel: 'Venerdì · 17:30',
+        organizer: 'Rete Territoriale Iniziative (Esempio)',
+        description: 'Confronto aperto tra docenti, cittadini, associazioni ed enti su progetti di comunità.',
+        isDemo: true
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      firstVisitDone: false,
+      role: 'student_free',
+      studentAgeBand: '12-18',
+      studentName: 'Studente',
+      adultName: 'Giulia B.',
+      orgName: 'Associazione Comunità Viva',
+      region: 'Lombardia',
+      province: 'Milano',
+      testAnswers: {
+        '6-11': [0, 1, 0, 2, 0, 1, 2, 0],
+        '12-18': [0, 1, 0, 2, 0, 1, 2, 0],
+        'adult': [0, 1, 2, 0, 1, 2, 2, 0]
+      },
+      actions: [
+        {
+          id: 'act-demo-1',
+          category: 'Ascolto & Vicinanza',
+          description: 'Esempio dimostrativo: ho ascoltato con calma un compagno in difficoltà prima di una verifica.',
+          place: 'Milano · Scuola',
+          isDemo: true
+        },
+        {
+          id: 'act-demo-2',
+          category: 'Cura & Spazi',
+          description: 'Esempio dimostrativo: ho sistemato i materiali comuni lasciando lo spazio ordinato per tutti.',
+          place: 'Bologna · Aula',
+          isDemo: true
+        }
+      ],
+      mapTypeFilter: 'all',
+      mapRegionFilter: 'all',
+      mapProvinceFilter: 'all',
+      evRegionFilter: 'all',
+      evProvinceFilter: 'all',
+      evTypeFilter: 'all',
+      eventFormOpen: false,
+      events: structuredClone(INITIAL_EVENTS),
+      joinedEventIds: ['ev-1']
+    };
+
+    let state = loadState();
+    let modalDraftRole = state.role;
+    let modalDraftAgeBand = state.studentAgeBand;
+    let quizOpen = false;
+    let quizStep = 0;
+    let quizDraft = [];
+    let resetConfirm = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const p = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...p,
+          role: ['student_free', 'adult_citizen', 'org'].includes(p.role) ? p.role : 'student_free',
+          studentAgeBand: p.studentAgeBand === '6-11' ? '6-11' : '12-18',
+          testAnswers: {
+            ...structuredClone(DEFAULT_STATE.testAnswers),
+            ...(p.testAnswers || {})
+          }
+        };
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignora errori storage
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg, type = 'info') {
+      const stack = document.getElementById('toast-stack');
+      const div = document.createElement('div');
+      div.className = `toast ${type === 'warning' ? 'warning' : ''}`;
+      div.innerHTML = `<span>✦</span><span>${escapeHtml(msg)}</span>`;
+      stack.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '0';
+        setTimeout(() => div.remove(), 220);
+      }, 2800);
+    }
+
+    function getActivePersonGroup() {
+      if (state.role === 'org') return null;
+      if (state.role === 'adult_citizen') return 'adult';
+      return state.studentAgeBand === '6-11' ? '6-11' : '12-18';
+    }
+
+    function getCurrentActorName() {
+      if (state.role === 'org') return state.orgName || 'Ente / Organizzazione';
+      if (state.role === 'adult_citizen') return state.adultName || 'Cittadino';
+      return state.studentName || 'Studente';
+    }
+
+    function getCurrentRoleBadgeLabel() {
+      if (state.role === 'org') return 'Ente / Organizzazione';
+      if (state.role === 'adult_citizen') return 'Docente / Cittadino / Adulto';
+      return `Studente · ${state.studentAgeBand} anni`;
+    }
+
+    function computeProfileAnalysis(groupKey) {
+      const bank = TEST_BY_TARGET[groupKey] || TEST_BY_TARGET['12-18'];
+      const ans = state.testAnswers[groupKey] || [];
+      const counts = { ascolto: 0, cura: 0, comunita: 0, pacata: 0 };
+
+      bank.questions.forEach((q, idx) => {
+        const opt = q.options[ans[idx]] || q.options[0];
+        if (opt && counts[opt.profile] !== undefined) {
+          counts[opt.profile] += 1;
+        }
+      });
+
+      const sorted = ['ascolto', 'cura', 'comunita', 'pacata'].sort((a, b) => counts[b] - counts[a]);
+      return {
+        groupKey,
+        targetLabel: bank.label,
+        dominantId: sorted[0],
+        profile: GENTLE_PROFILES[sorted[0]],
+        counts,
+        sortedIds: sorted
+      };
+    }
+
+    // ==================== MODALE PROFILO ====================
+    function openRoleModal() {
+      modalDraftRole = state.role;
+      modalDraftAgeBand = state.studentAgeBand;
+      document.getElementById('role-modal').classList.remove('hidden');
+      syncRoleModalUI();
+    }
+
+    function closeRoleModal() {
+      state.firstVisitDone = true;
+      saveState();
+      document.getElementById('role-modal').classList.add('hidden');
+    }
+
+    function selectModalPreset(role, ageBand) {
+      modalDraftRole = role;
+      modalDraftAgeBand = ageBand;
+      syncRoleModalUI();
+    }
+
+    function syncRoleModalUI() {
+      document.getElementById('card-preset-6-11').className =
+        `role-select-card ${modalDraftRole === 'student_free' && modalDraftAgeBand === '6-11' ? 'active-role' : ''}`;
+      document.getElementById('card-preset-12-18').className =
+        `role-select-card ${modalDraftRole === 'student_free' && modalDraftAgeBand === '12-18' ? 'active-role' : ''}`;
+      document.getElementById('card-preset-adult').className =
+        `role-select-card ${modalDraftRole === 'adult_citizen' ? 'active-role' : ''}`;
+      document.getElementById('card-preset-org').className =
+        `role-select-card ${modalDraftRole === 'org' ? 'active-role' : ''}`;
+
+      const nameLabel = document.getElementById('modal-name-label');
+      const nameInput = document.getElementById('modal-name-input');
+      const noteEl = document.getElementById('modal-role-note');
+
+      if (modalDraftRole === 'org') {
+        nameLabel.textContent = 'Nome Ente / Organizzazione / Associazione';
+        nameInput.value = state.orgName;
+        noteEl.textContent = 'Per Enti e Organizzazioni: niente test né diario personale, focus su Mappatura ed Eventi.';
+      } else if (modalDraftRole === 'adult_citizen') {
+        nameLabel.textContent = 'Nome o come vuoi comparire';
+        nameInput.value = state.adultName;
+        noteEl.textContent = 'Include Test 8 domande per adulti, Azioni gentili, Mappatura e pubblicazione Eventi.';
+      } else {
+        nameLabel.textContent = 'Nome o nickname (facoltativo/libero)';
+        nameInput.value = state.studentName;
+        noteEl.textContent = `Accesso libero Studente (${modalDraftAgeBand} anni) con test dedicato e diario qualitativo.`;
+      }
+
+      const regEl = document.getElementById('modal-region-select');
+      const provEl = document.getElementById('modal-province-select');
+      const validReg = ITALY_REGIONS_PROVINCES[state.region] ? state.region : 'Lombardia';
+      populateRegionSelect(regEl, validReg, false);
+      const validProv = ITALY_REGIONS_PROVINCES[validReg].includes(state.province)
+        ? state.province
+        : ITALY_REGIONS_PROVINCES[validReg][0];
+      populateProvinceSelect(provEl, validReg, validProv, false);
+    }
+
+    function onModalRegionChange() {
+      const regEl = document.getElementById('modal-region-select');
+      const provEl = document.getElementById('modal-province-select');
+      const firstProv = (ITALY_REGIONS_PROVINCES[regEl.value] || [])[0] || '';
+      populateProvinceSelect(provEl, regEl.value, firstProv, false);
+    }
+
+    function saveModalProfile(e) {
+      e.preventDefault();
+      const valName = document.getElementById('modal-name-input').value.trim();
+      const valReg = document.getElementById('modal-region-select').value;
+      const valProv = document.getElementById('modal-province-select').value;
+
+      state.role = modalDraftRole;
+      state.studentAgeBand = modalDraftAgeBand;
+      state.region = valReg;
+      state.province = valProv;
+
+      if (state.role === 'org') {
+        state.orgName = valName || 'Ente / Organizzazione';
+      } else if (state.role === 'adult_citizen') {
+        state.adultName = valName || 'Cittadino';
+      } else {
+        state.studentName = valName || 'Studente';
+      }
+
+      quizOpen = false;
+      state.firstVisitDone = true;
+      saveState();
+      closeRoleModal();
+      renderAll();
+      showToast('Profilo aggiornato.');
+    }
+
+    // ==================== QUIZ 8 DOMANDE ====================
+    function toggleQuizMode(forceState) {
+      const gKey = getActivePersonGroup();
+      if (!gKey) return;
+      const nextOpen = typeof forceState === 'boolean' ? forceState : !quizOpen;
+      quizOpen = nextOpen;
+      if (quizOpen) {
+        quizStep = 0;
+        const bank = TEST_BY_TARGET[gKey];
+        quizDraft = new Array(bank.questions.length).fill(null);
+        renderQuizStep();
+      }
+      document.getElementById('test-interactive-box').classList.toggle('hidden', !quizOpen);
+    }
+
+    function renderQuizStep() {
+      const gKey = getActivePersonGroup();
+      if (!gKey) return;
+      const questions = TEST_BY_TARGET[gKey].questions;
+      const q = questions[quizStep];
+      const pct = Math.round(((quizStep + 1) / questions.length) * 100);
+
+      document.getElementById('quiz-step-label').textContent = `Domanda ${quizStep + 1} di ${questions.length}`;
+      document.getElementById('quiz-context-label').textContent = q.context;
+      document.getElementById('quiz-progress-fill').style.width = `${pct}%`;
+      document.getElementById('quiz-question-text').textContent = q.question;
+
+      document.getElementById('quiz-options-list').innerHTML = q.options.map((opt, idx) => {
+        const picked = quizDraft[quizStep] === idx;
+        return `
+          <button type="button" class="quiz-option ${picked ? 'selected' : ''}" role="radio" aria-checked="${picked}" onclick="pickQuizChoice(${idx})">
+            <span class="radio-dot"></span>
+            <span>${escapeHtml(opt.text)}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('quiz-prev-btn').disabled = quizStep === 0;
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.disabled = quizDraft[quizStep] === null;
+      nextBtn.textContent = quizStep === questions.length - 1 ? 'Mostra giudizio qualitativo' : 'Avanti →';
+    }
+
+    function pickQuizChoice(idx) {
+      quizDraft[quizStep] = idx;
+      renderQuizStep();
+    }
+
+    function prevQuizStep() {
+      if (quizStep > 0) {
+        quizStep--;
+        renderQuizStep();
+      }
+    }
+
+    function nextQuizStep() {
+      const gKey = getActivePersonGroup();
+      if (!gKey || quizDraft[quizStep] === null) return;
+      const questions = TEST_BY_TARGET[gKey].questions;
+      if (quizStep < questions.length - 1) {
+        quizStep++;
+        renderQuizStep();
+      } else {
+        state.testAnswers[gKey] = [...quizDraft];
+        quizOpen = false;
+        saveState();
+        document.getElementById('test-interactive-box').classList.add('hidden');
+        renderAll();
+        showToast('Giudizio qualitativo aggiornato.');
+      }
+    }
+
+    // ==================== AZIONI GENTILI (DIARIO QUALITATIVO) ====================
+    function handleAddAction(e) {
+      e.preventDefault();
+      if (state.role === 'org') return;
+      const cat = document.getElementById('action-cat-select').value;
+      const desc = document.getElementById('action-desc-input').value.trim();
+      const placeInput = document.getElementById('action-place-input').value.trim();
+      if (!desc) return;
+
+      state.actions.unshift({
+        id: 'act-' + Date.now(),
+        category: cat,
+        description: desc,
+        place: placeInput || `${state.province} · ${state.region}`,
+        isDemo: false
+      });
+
+      document.getElementById('action-desc-input').value = '';
+      saveState();
+      renderActionsSection();
+      showToast('Azione gentile registrata.');
+    }
+
+    function deleteAction(id) {
+      state.actions = state.actions.filter(a => a.id !== id);
+      saveState();
+      renderActionsSection();
+    }
+
+    function renderActionsSection() {
+      const isOrg = state.role === 'org';
+      document.getElementById('actions-org-box').classList.toggle('hidden', !isOrg);
+      document.getElementById('actions-person-box').classList.toggle('hidden', isOrg);
+      document.getElementById('actions-total-badge').textContent = isOrg
+        ? 'Non previsto per Enti'
+        : `${state.actions.length} ${state.actions.length === 1 ? 'azione registrata' : 'azioni registrate'}`;
+
+      if (isOrg) return;
+
+      const placeInput = document.getElementById('action-place-input');
+      if (placeInput && !placeInput.value) {
+        placeInput.placeholder = `${state.province} (${state.region})`;
+      }
+
+      const listEl = document.getElementById('actions-diary-list');
+      if (state.actions.length === 0) {
+        listEl.innerHTML = `<div class="diary-item"><p style="font-size: 0.84rem; color: var(--text-secondary);">Nessuna azione ancora annotata. Usa il form accanto per aggiungere un gesto quotidiano.</p></div>`;
+        return;
+      }
+
+      listEl.innerHTML = state.actions.map(item => `
+        <div class="diary-item">
+          <div class="flex-between">
+            <div class="flex-row">
+              <span class="qual-tag">${escapeHtml(item.category)}</span>
+              ${item.isDemo ? '<span class="demo-tag">Esempio dimostrativo</span>' : ''}
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="deleteAction('${item.id}')" aria-label="Elimina azione">✕</button>
+          </div>
+          <p style="font-size: 0.86rem; color: var(--text-main); margin-top: 7px;">${escapeHtml(item.description)}</p>
+          <div style="font-size: 0.74rem; color: var(--text-secondary); margin-top: 5px;">${escapeHtml(item.place)}</div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== MAPPATURA PROFILI GENTILI ====================
+    function syncMappingLocationSelects() {
+      populateRegionSelect(document.getElementById('map-region-filter'), state.mapRegionFilter, true);
+      populateProvinceSelect(document.getElementById('map-province-filter'), state.mapRegionFilter, state.mapProvinceFilter, true);
+    }
+
+    function onMapRegionChange() {
+      state.mapRegionFilter = document.getElementById('map-region-filter').value;
+      state.mapProvinceFilter = 'all';
+      saveState();
+      syncMappingLocationSelects();
+      renderMappingSection();
+    }
+
+    function renderMappingSection() {
+      const typeVal = document.getElementById('map-type-filter').value;
+      state.mapTypeFilter = typeVal;
+      state.mapRegionFilter = document.getElementById('map-region-filter').value;
+      state.mapProvinceFilter = document.getElementById('map-province-filter').value;
+      saveState();
+
+      const gKey = getActivePersonGroup();
+      const userAnalysis = gKey ? computeProfileAnalysis(gKey) : null;
+
+      const userCard = {
+        id: 'user-current-profile',
+        name: `${getCurrentActorName()} (Tu)`,
+        roleType: state.role,
+        roleLabel: getCurrentRoleBadgeLabel(),
+        region: state.region,
+        province: state.province,
+        profileId: userAnalysis ? userAnalysis.dominantId : 'comunita',
+        note: userAnalysis
+          ? userAnalysis.profile.description
+          : 'Profilo Ente/Organizzazione attivo nella mappatura per iniziative e reti locali.',
+        isDemo: false,
+        isUser: true
+      };
+
+      const items = [userCard, ...DEMO_MAPPING_PROFILES].filter(item => {
+        const okType = typeVal === 'all' || item.roleType === typeVal;
+        const okReg = state.mapRegionFilter === 'all' || item.region === state.mapRegionFilter;
+        const okProv = state.mapProvinceFilter === 'all' || item.province === state.mapProvinceFilter;
+        return okType && okReg && okProv;
+      });
+
+      const gridEl = document.getElementById('mapping-cards-grid');
+      if (items.length === 0) {
+        gridEl.innerHTML = `<div class="mapping-card" style="grid-column: 1 / -1;"><p style="font-size: 0.85rem; color: var(--text-secondary);">Nessun profilo corrisponde ai filtri selezionati.</p></div>`;
+        return;
+      }
+
+      gridEl.innerHTML = items.map(item => {
+        const prof = GENTLE_PROFILES[item.profileId] || GENTLE_PROFILES.ascolto;
+        return `
+          <div class="mapping-card ${item.isUser ? 'highlight' : ''}">
+            <div>
+              <div class="flex-between">
+                <span class="role-badge ${item.roleType === 'org' ? 'org' : (item.roleType === 'adult_citizen' ? 'adult' : 'free')}">${escapeHtml(item.roleLabel)}</span>
+                ${item.isDemo ? '<span class="demo-tag">Esempio dimostrativo</span>' : '<span class="qual-tag">Profilo attivo</span>'}
+              </div>
+              <h3 class="mt-2">${escapeHtml(item.name)}</h3>
+              <div style="font-size: 0.76rem; color: var(--text-secondary); margin-top: 2px;">
+                <strong>${escapeHtml(item.province)}</strong> · ${escapeHtml(item.region)}
+              </div>
+              <div style="font-size: 0.82rem; font-weight: 700; color: var(--accent-sage-dark); margin-top: 8px;">
+                ${escapeHtml(prof.title)}
+              </div>
+              <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px;">
+                ${escapeHtml(item.note)}
+              </p>
+            </div>
+            <div class="flex-row">
+              <span class="qual-tag secondary">${escapeHtml(prof.tag)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== EVENTI E INIZIATIVE ====================
+    function syncEventLocationSelects() {
+      populateRegionSelect(document.getElementById('ev-region-filter'), state.evRegionFilter, true);
+      populateProvinceSelect(document.getElementById('ev-province-filter'), state.evRegionFilter, state.evProvinceFilter, true);
+    }
+
+    function onEventRegionChange() {
+      state.evRegionFilter = document.getElementById('ev-region-filter').value;
+      state.evProvinceFilter = 'all';
+      saveState();
+      syncEventLocationSelects();
+      renderEventsSection();
+    }
+
+    function setEventTypeFilter(evType) {
+      state.evTypeFilter = evType;
+      saveState();
+      renderEventsSection();
+    }
+
+    function toggleEventForm(forceOpen) {
+      state.eventFormOpen = typeof forceOpen === 'boolean' ? forceOpen : !state.eventFormOpen;
+      saveState();
+      renderEventsSection();
+    }
+
+    function toggleJoinEvent(evId) {
+      const idx = state.joinedEventIds.indexOf(evId);
+      if (idx === -1) {
+        state.joinedEventIds.push(evId);
+        showToast('Iniziativa segnata.');
+      } else {
+        state.joinedEventIds.splice(idx, 1);
+        showToast('Segnatura rimossa.');
+      }
+      saveState();
+      renderEventsSection();
+    }
+
+    function onComposerRegionChange() {
+      const regEl = document.getElementById('comp-ev-region');
+      const provEl = document.getElementById('comp-ev-province');
+      const firstProv = (ITALY_REGIONS_PROVINCES[regEl.value] || [])[0] || '';
+      populateProvinceSelect(provEl, regEl.value, firstProv, false);
+    }
+
+    function handleCreateEvent(e) {
+      e.preventDefault();
+      const canPublish = state.role === 'adult_citizen' || state.role === 'org';
+      if (!canPublish) return;
+
+      const title = document.getElementById('comp-ev-title').value.trim();
+      const type = document.getElementById('comp-ev-type').value;
+      const region = document.getElementById('comp-ev-region').value;
+      const province = document.getElementById('comp-ev-province').value;
+      const dateLabel = document.getElementById('comp-ev-date').value.trim();
+      const description = document.getElementById('comp-ev-desc').value.trim();
+
+      const newEv = {
+        id: 'ev-' + Date.now(),
+        title,
+        type,
+        region,
+        province,
+        dateLabel: dateLabel || 'In programma',
+        organizer: `${getCurrentActorName()} (${getCurrentRoleBadgeLabel()})`,
+        description,
+        isDemo: false
+      };
+
+      state.events.unshift(newEv);
+      state.joinedEventIds.push(newEv.id);
+      state.eventFormOpen = false;
+      saveState();
+      renderAll();
+      showToast('Nuova iniziativa aggiunta.');
+    }
+
+    function renderEventsSection() {
+      state.evRegionFilter = document.getElementById('ev-region-filter').value;
+      state.evProvinceFilter = document.getElementById('ev-province-filter').value;
+      saveState();
+
+      document.querySelectorAll('#sec-events .chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.evtype === state.evTypeFilter);
+      });
+
+      const formBox = document.getElementById('event-form-box');
+      if (state.eventFormOpen) {
+        formBox.classList.remove('hidden');
+        const canPublish = state.role === 'adult_citizen' || state.role === 'org';
+        if (!canPublish) {
+          formBox.innerHTML = `
+            <p style="font-size: 0.85rem; color: var(--text-main);">
+              L’aggiunta di nuove iniziative è disponibile per <strong>Docente / Cittadino / Adulto</strong> ed <strong>Ente / Organizzazione / Associazione</strong>. Come Studente puoi segnare la partecipazione sulle iniziative esistenti.
+            </p>
+            <div class="flex-row mt-2">
+              <button type="button" class="btn btn-primary btn-sm" onclick="openRoleModal()">Cambia profilo</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleEventForm(false)">Chiudi</button>
+            </div>
+          `;
+        } else {
+          formBox.innerHTML = `
+            <div class="flex-between mb-2">
+              <h3>Aggiungi iniziativa o evento</h3>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleEventForm(false)">✕ Chiudi</button>
+            </div>
+            <form onsubmit="handleCreateEvent(event)">
+              <div class="grid-3">
+                <div class="form-group">
+                  <label for="comp-ev-title" class="form-label">Titolo</label>
+                  <input type="text" id="comp-ev-title" class="form-control" maxlength="75" required placeholder="Es. Laboratorio di lettura e cura" />
+                </div>
+                <div class="form-group">
+                  <label for="comp-ev-type" class="form-label">Tipologia</label>
+                  <select id="comp-ev-type" class="form-control">
+                    <option value="Scolastica">Scolastica</option>
+                    <option value="Territoriale" selected>Territoriale</option>
+                    <option value="Laboratorio">Laboratorio</option>
+                    <option value="Incontro">Incontro</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="comp-ev-date" class="form-label">Quando</label>
+                  <input type="text" id="comp-ev-date" class="form-control" maxlength="35" required placeholder="Es. Sabato · 10:30" />
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="comp-ev-region" class="form-label">Regione</label>
+                  <select id="comp-ev-region" class="form-control" onchange="onComposerRegionChange()"></select>
+                </div>
+                <div class="form-group">
+                  <label for="comp-ev-province" class="form-label">Provincia</label>
+                  <select id="comp-ev-province" class="form-control"></select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="comp-ev-desc" class="form-label">Descrizione</label>
+                <textarea id="comp-ev-desc" class="form-control" rows="2" maxlength="200" required placeholder="Descrivi brevemente l’iniziativa..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Pubblica iniziativa</button>
+            </form>
+          `;
+          populateRegionSelect(document.getElementById('comp-ev-region'), state.region, false);
+          populateProvinceSelect(document.getElementById('comp-ev-province'), state.region, state.province, false);
+        }
+      } else {
+        formBox.classList.add('hidden');
+      }
+
+      const list = state.events.filter(ev => {
+        const okType = state.evTypeFilter === 'all' || ev.type === state.evTypeFilter;
+        const okReg = state.evRegionFilter === 'all' || ev.region === state.evRegionFilter;
+        const okProv = state.evProvinceFilter === 'all' || ev.province === state.evProvinceFilter;
+        return okType && okReg && okProv;
+      });
+
+      const gridEl = document.getElementById('events-grid');
+      if (list.length === 0) {
+        gridEl.innerHTML = `<div class="card-soft" style="grid-column: 1 / -1;"><p style="font-size: 0.85rem; color: var(--text-secondary);">Nessuna iniziativa trovata per i filtri selezionati.</p></div>`;
+        return;
+      }
+
+      gridEl.innerHTML = list.map(ev => {
+        const joined = state.joinedEventIds.includes(ev.id);
+        return `
+          <div class="card-soft" style="background: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
+            <div>
+              <div class="flex-between">
+                <div class="flex-row">
+                  <span class="qual-tag">${escapeHtml(ev.type)}</span>
+                  ${ev.isDemo ? '<span class="demo-tag">Esempio dimostrativo</span>' : '<span class="qual-tag secondary">Aggiunta</span>'}
+                </div>
+                <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-secondary);">${escapeHtml(ev.dateLabel)}</span>
+              </div>
+              <h3 class="mt-2">${escapeHtml(ev.title)}</h3>
+              <div style="font-size: 0.76rem; color: var(--text-secondary); margin-top: 2px;">
+                <strong>${escapeHtml(ev.province)}</strong> (${escapeHtml(ev.region)}) · ${escapeHtml(ev.organizer)}
+              </div>
+              <p style="font-size: 0.83rem; color: var(--text-main); margin-top: 6px;">${escapeHtml(ev.description)}</p>
+            </div>
+            <div class="flex-between" style="padding-top: 8px; border-top: 1px solid var(--border-color);">
+              <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-secondary);">
+                ${joined ? 'Segnato tra i tuoi eventi' : 'Aperto alla partecipazione'}
+              </span>
+              <button type="button" class="btn btn-sm ${joined ? 'btn-primary' : 'btn-secondary'}" onclick="toggleJoinEvent('${ev.id}')">
+                ${joined ? '✓ Partecipo / Segnato' : 'Partecipo / Segnato'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== RESET DEMO ====================
+    function handleResetDemoClick() {
+      const btn = document.getElementById('btn-reset-demo');
+      if (!resetConfirm) {
+        resetConfirm = true;
+        btn.textContent = 'Conferma ripristino';
+        btn.classList.add('btn-coral');
+        setTimeout(() => {
+          resetConfirm = false;
+          if (btn) {
+            btn.textContent = 'Ripristina dati demo';
+            btn.classList.remove('btn-coral');
+          }
+        }, 3500);
+      } else {
+        resetConfirm = false;
+        localStorage.removeItem(STORAGE_KEY);
+        state = structuredClone(DEFAULT_STATE);
+        state.firstVisitDone = true;
+        quizOpen = false;
+        saveState();
+        renderAll();
+        showToast('Dati dimostrativi ripristinati.');
+      }
+    }
+
+    // ==================== RENDER GLOBALE ====================
+    function renderAll() {
+      const isOrg = state.role === 'org';
+      const isAdult = state.role === 'adult_citizen';
+      const gKey = getActivePersonGroup();
+      const analysis = gKey ? computeProfileAnalysis(gKey) : null;
+
+      const badge = document.getElementById('topbar-role-badge');
+      badge.className = `role-badge ${isOrg ? 'org' : (isAdult ? 'adult' : 'free')}`;
+      badge.textContent = getCurrentRoleBadgeLabel();
+
+      document.getElementById('topbar-actor-label').textContent = `${getCurrentActorName()} · ${state.province}`;
+      document.getElementById('top-link-test').classList.toggle('hidden', isOrg);
+      document.getElementById('top-link-actions').classList.toggle('hidden', isOrg);
+      document.getElementById('top-badge-actions').textContent = state.actions.length;
+      document.getElementById('top-badge-events').textContent = state.events.length;
+
+      const heroTitle = document.getElementById('hero-title');
+      const heroDesc = document.getElementById('hero-desc');
+      const heroCta = document.getElementById('hero-cta-row');
+      const heroPreview = document.getElementById('hero-qual-preview');
+
+      if (isOrg) {
+        heroTitle.textContent = 'Iniziative e mappatura con KindUp';
+        heroDesc.textContent = 'Spazio KindUp per Enti, Organizzazioni e Associazioni in tutta Italia: esplora la mappatura dei profili e promuovi eventi o iniziative locali senza test né diario personale.';
+        heroCta.innerHTML = `
+          <a href="#sec-events" class="btn btn-coral btn-sm" onclick="toggleEventForm(true)">+ Nuova iniziativa</a>
+          <a href="#sec-mapping" class="btn btn-secondary btn-sm">Vai alla Mappatura</a>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="openRoleModal()">Cambia profilo</button>
+        `;
+        heroPreview.innerHTML = `
+          <div style="font-size: 0.74rem; font-weight: 800; color: var(--accent-sage-dark); text-transform: uppercase;">Anteprima qualitativa · Ente</div>
+          <div style="font-size: 1rem; font-weight: 700; margin-top: 2px;">${escapeHtml(state.orgName)}</div>
+          <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 4px;">
+            Attivo su <strong>${escapeHtml(state.province)}</strong> (${escapeHtml(state.region)}) · ${state.events.length} iniziative in elenco.
+          </p>
+        `;
+      } else if (isAdult) {
+        heroTitle.textContent = 'La gentilezza prende slancio con KindUp';
+        heroDesc.textContent = 'Esplora il tuo profilo con 8 domande sfumate senza punteggi, annota azioni gentili quotidiane, consulta la mappatura e aggiungi iniziative.';
+        heroCta.innerHTML = `
+          <a href="#sec-test" class="btn btn-coral btn-sm">Test 8 domande</a>
+          <a href="#sec-actions" class="btn btn-primary btn-sm">Azioni gentili</a>
+          <a href="#sec-events" class="btn btn-secondary btn-sm">Eventi</a>
+        `;
+        heroPreview.innerHTML = `
+          <div class="flex-between">
+            <span style="font-size: 0.74rem; font-weight: 800; color: var(--accent-gold-dark); text-transform: uppercase;">Anteprima Qualitativa</span>
+            <span class="qual-tag">${escapeHtml(analysis.profile.tag)}</span>
+          </div>
+          <div style="font-size: 1rem; font-weight: 700; margin-top: 3px;">${escapeHtml(analysis.profile.title)}</div>
+          <p style="font-size: 0.81rem; color: var(--text-secondary); margin-top: 4px;">${escapeHtml(analysis.profile.description)}</p>
+        `;
+      } else {
+        heroTitle.textContent = 'Il tuo slancio gentile con KindUp';
+        heroDesc.textContent = `Accesso libero per studenti (${state.studentAgeBand} anni): 8 domande sfumate senza punteggi, giudizio qualitativo, diario delle azioni e mappatura in Italia.`;
+        heroCta.innerHTML = `
+          <a href="#sec-test" class="btn btn-coral btn-sm">Fai il test (8 domande)</a>
+          <a href="#sec-actions" class="btn btn-primary btn-sm">Azioni gentili</a>
+          <a href="#sec-mapping" class="btn btn-secondary btn-sm">Mappatura</a>
+        `;
+        heroPreview.innerHTML = `
+          <div class="flex-between">
+            <span style="font-size: 0.74rem; font-weight: 800; color: var(--accent-coral-dark); text-transform: uppercase;">Profilo · ${escapeHtml(analysis.targetLabel)}</span>
+            <span class="qual-tag">${escapeHtml(analysis.profile.tag)}</span>
+          </div>
+          <div style="font-size: 1rem; font-weight: 700; margin-top: 3px;">${escapeHtml(analysis.profile.title)}</div>
+          <p style="font-size: 0.81rem; color: var(--text-secondary); margin-top: 4px;">${escapeHtml(analysis.profile.description)}</p>
+        `;
+      }
+
+      document.getElementById('test-org-box').classList.toggle('hidden', !isOrg);
+      document.getElementById('test-person-box').classList.toggle('hidden', isOrg);
+
+      if (!isOrg) {
+        const bank = TEST_BY_TARGET[gKey];
+        const isKids = gKey === '6-11';
+        document.getElementById('sec-test').classList.toggle('kids-mode', isKids);
+        document.getElementById('test-art-kids').classList.toggle('hidden', !isKids);
+        document.getElementById('test-eyebrow').textContent = bank.eyebrow;
+        document.getElementById('test-heading').textContent = bank.heading;
+        document.getElementById('test-sub').textContent = bank.sub;
+        document.getElementById('test-target-pill').textContent = bank.label;
+        document.getElementById('judgment-profile-title').textContent = analysis.profile.title;
+        document.getElementById('judgment-profile-text').textContent = analysis.profile.description;
+
+        document.getElementById('judgment-nuances').innerHTML = analysis.sortedIds.map((id, idx) => {
+          const p = GENTLE_PROFILES[id];
+          const c = analysis.counts[id];
+          const labelNuance = idx === 0 ? 'Tratto prevalente' : (c >= 2 ? 'Sfumatura presente' : 'Sfumatura leggera');
+          return `<span class="qual-tag ${idx === 0 ? '' : 'secondary'}">${escapeHtml(p.tag)} · ${labelNuance}</span>`;
+        }).join('');
+
+        document.getElementById('judgment-tips').innerHTML = analysis.profile.tips
+          .map(t => `<li style="margin-bottom: 4px;">${escapeHtml(t)}</li>`)
+          .join('');
+      }
+
+      renderActionsSection();
+      syncMappingLocationSelects();
+      renderMappingSection();
+      syncEventLocationSelects();
+      renderEventsSection();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      if (!state.firstVisitDone) {
+        openRoleModal();
+      }
+    });
+  </script>
+</body>
+</html>
