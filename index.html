@@ -986,7 +986,7 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
 
       <div class="topbar-actions">
         <span id="header-location-label" style="font-size: 0.8rem; font-weight: 700; color: var(--text-secondary);"></span>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="navigateTo('home')">Profili</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="navigateTo('home')">Home</button><button type="button" class="btn btn-secondary btn-sm" onclick="navigateTo('profile')">Modifica profilo</button><button type="button" class="btn btn-secondary btn-sm" onclick="switchProfile()">Cambia utente</button>
       </div>
     </div>
   </header>
@@ -999,7 +999,7 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
       <div class="home-intro"><span class="eyebrow">Piccoli gesti, grande slancio</span><h1>La gentilezza prende slancio</h1><p>Scegli da dove iniziare il tuo percorso.</p></div>
       <nav class="home-orbit" aria-label="Esplora KindUp">
       <svg viewBox="0 0 340 300" aria-hidden="true" class="home-orbit-lines"><g stroke="#A68BC9" stroke-width="1.5" stroke-dasharray="4 4"><path d="M170 148L65 48"/><path d="M170 148L275 48"/><path d="M170 148L65 148"/><path d="M170 148L275 148"/><path d="M170 148L65 252"/><path d="M170 148L275 252"/></g></svg><div class="home-orbit-core"><strong>KindUp</strong><span>Gentilezza</span></div><button type="button" class="home-orbit-node" data-home-view="test" style="--node-color:#BDE5FA;left:19.11765%;top:16.00000%" onclick="navigateTo('test')"><strong>Test</strong><span>Mi conosco</span></button><button type="button" class="home-orbit-node" data-home-view="diary" style="--node-color:#FFC4DF;left:80.88235%;top:16.00000%" onclick="navigateTo('diary')"><strong>Diario</strong><span>Agisco</span></button><button type="button" class="home-orbit-node" data-home-view="garden" style="--node-color:#D9ED91;left:19.11765%;top:49.33333%" onclick="navigateTo('garden')"><strong>Giardino</strong><span>Cresco</span></button><button type="button" class="home-orbit-node" data-home-view="community" style="--node-color:#A6E8DC;left:80.88235%;top:49.33333%" onclick="navigateTo('community')"><strong>Comunità</strong><span>Collaboro</span></button><button type="button" class="home-orbit-node" data-home-view="map" style="--node-color:#FFD0A0;left:19.11765%;top:84.00000%" onclick="navigateTo('map')"><strong>Mappa</strong><span>Mi connetto</span></button><button type="button" class="home-orbit-node" data-home-view="events" style="--node-color:#C9D3FF;left:80.88235%;top:84.00000%" onclick="navigateTo('events')"><strong>Eventi</strong><span>Partecipo</span></button></nav><div id="home-active-summary" class="card-soft"></div>
-      <!-- Selettore dei 4 Profili: SOLO intestazioni essenziali -->
+      </section><section id="view-profile" class="view-section card hidden"><h1 id="profile-heading">Crea il tuo profilo</h1><p>Usa un nickname, senza inserire dati personali.</p><div id="existing-profiles"></div>
       <div class="mt-3" style="padding-top: 16px; border-top: 1.5px solid var(--border-color);">
         <span class="eyebrow">Scegli il tuo profilo</span>
         <div class="profiles-4-grid">
@@ -1028,7 +1028,7 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
         <form class="card-soft mt-3" onsubmit="saveHomeIdentity(event)">
           <div class="grid-3">
             <div class="form-group" style="margin-bottom: 0;">
-              <label for="home-name-input" class="form-label">Nome o denominazione</label>
+              <label for="home-name-input" class="form-label">Nickname o denominazione</label>
               <input type="text" id="home-name-input" class="form-control" maxlength="55" required />
             </div>
             <div class="form-group" style="margin-bottom: 0;">
@@ -1042,7 +1042,7 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
           </div>
           <div class="flex-between mt-3">
             <span id="home-identity-profile-label" class="profile-pill p-12-18"></span>
-            <button type="submit" class="btn btn-primary btn-sm">Salva profilo e località</button>
+            <button type="submit" class="btn btn-primary btn-sm">Salva profilo e vai alla Home</button>
           </div>
         </form>
       </div>
@@ -1381,7 +1381,7 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
       <div>
         <strong>KindUp</strong> · Piccoli gesti, grande slancio · Gratuito e ad accesso libero · Salvato in <code>localStorage</code>.
       </div>
-      <button type="button" id="btn-reset-all" class="btn btn-secondary btn-sm" onclick="handleResetStorage()">Ripristina dati</button>
+      <button type="button" id="btn-reset-all" class="btn btn-secondary btn-sm" onclick="switchProfile()">Cambia utente</button>
     </div>
   </footer>
 
@@ -1849,7 +1849,9 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
     // =====================================================================
     // DATI INIZIALI E GESTIONE LOCALSTORAGE
     // =====================================================================
-    const STORAGE_KEY = 'kindup_app_v2';
+    const STORAGE_KEY = 'kindup_profiles_v3';
+    let registry = Object.create(null); let activeNick = ''; let draftRole = 'student_free', draftAge = '12-18';
+    const nickKey = n => n.trim().normalize('NFKC').toLocaleLowerCase('it');
 
     const SEED_MAP_PROFILES = [
       {
@@ -1958,21 +1960,21 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
 
     function createDefaultState() {
       return {
-        activeView: 'home',
+        activeView: 'profile',
         role: 'student_free',
         ageBand: '12-18',
         names: {
-          '6-11': 'Sofia',
-          '12-18': 'Lorenzo',
-          'adult': 'Chiara R.',
-          'org': 'Associazione Slancio Comune'
+          '6-11': '',
+          '12-18': '',
+          'adult': '',
+          'org': ''
         },
         region: 'Toscana',
         province: 'Pisa',
         testAnswers: {
-          '6-11': [0, 1, 0, 2, 0, 1, 0, 2],
-          '12-18': [0, 1, 0, 2, 0, 1, 0, 2],
-          'adult': [0, 1, 2, 0, 1, 0, 2, 1]
+          '6-11': [],
+          '12-18': [],
+          'adult': []
         },
         completedTests: {},
         diaryEntries: [],
@@ -1983,10 +1985,10 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
         evFilterRegion: 'all',
         evFilterProvince: 'all',
         evFilterType: 'all',
-        selectedEventId: 'seed-ev-1',
+        selectedEventId: null,
         eventComposerOpen: false,
-        events: structuredClone(SEED_EVENTS),
-        joinedEvents: ['seed-ev-1']
+        events: [],
+        joinedEvents: []
       };
     }
 
@@ -1995,30 +1997,11 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
     let quizCurrentIndex = 0;
 
     function loadAppState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createDefaultState();
-        const parsed = JSON.parse(raw);
-        const base = createDefaultState();
-        return {
-          ...base,
-          ...parsed,
-          names: { ...base.names, ...(parsed.names || {}) },
-          testAnswers: { ...base.testAnswers, ...(parsed.testAnswers || {}) }
-        };
-      } catch (err) {
-        return createDefaultState();
-      }
+      try { const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}'); registry=Object.assign(Object.create(null),data.profiles||{}); activeNick=data.active||''; if(registry[activeNick]) return {...registry[activeNick],activeView:'home'}; } catch(e) {} activeNick=''; return createDefaultState();
     }
-
-    function persistAppState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (err) {
-        // Ignora errori localStorage
-      }
-    }
-
+    function persistAppState() { if(activeNick){registry[activeNick]=appState;Object.values(registry).forEach(p=>p.events=appState.events);} try {localStorage.setItem(STORAGE_KEY,JSON.stringify({active:activeNick,profiles:registry}));} catch(e){notify('Impossibile salvare i dati nel browser.');} }
+    function switchProfile(){persistAppState();activeNick='';appState=createDefaultState();appState.events=Object.values(registry)[0]?.events||[];draftRole=appState.role;draftAge=appState.ageBand;persistAppState();renderHeaderAndTheme();renderActiveView();}
+    function resumeProfile(key){if(!registry[key])return;activeNick=key;appState=registry[key];renderHeaderAndTheme();navigateTo('home');}
     function esc(value) {
       return String(value || '')
         .replace(/&/g, '&amp;')
@@ -2093,7 +2076,7 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
       const tally = { ascolto: 0, cura: 0, comunita: 0, pacata: 0 };
 
       bank.questions.forEach((q, idx) => {
-        const chosen = q.options[answers[idx]] || q.options[0];
+        const chosen = q.options[answers[idx]];
         if (chosen && tally[chosen.arch] !== undefined) {
           tally[chosen.arch] += 1;
         }
@@ -2112,8 +2095,10 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
     // =====================================================================
     function navigateTo(viewName) {
       const meta = getProfileMeta();
-      const allowedViews = ['home', 'test', 'diary', 'garden', 'map', 'events', 'community'];
-      let target = allowedViews.includes(viewName) ? viewName : 'home';
+      const allowedViews = ['home', 'test', 'diary', 'garden', 'map', 'events', 'community', 'profile'];
+      let target = !activeNick ? 'profile' : allowedViews.includes(viewName) ? viewName : 'home';
+      if(target==='profile'){draftRole=appState.role;draftAge=appState.ageBand;}
+      closeQuizRunner();
 
       if (meta.key === 'org' && (target === 'test' || target === 'diary' || target === 'garden')) {
         target = 'home';
@@ -2128,7 +2113,7 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
 
     function renderActiveView() {
       const meta = getProfileMeta();
-      const views = ['home', 'test', 'diary', 'garden', 'map', 'events', 'community'];
+      const views = ['home', 'test', 'diary', 'garden', 'map', 'events', 'community', 'profile'];
 
       views.forEach(v => {
         const sectionEl = document.getElementById(`view-${v}`);
@@ -2143,8 +2128,10 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
         }
       });
 
-      if (appState.activeView === 'home') renderHomeView();
-      if (appState.activeView === 'test') renderTestView();
+      document.querySelector('.bottom-nav').classList.toggle('hidden',!activeNick);
+      document.querySelector('.topbar-actions').classList.toggle('hidden',!activeNick);
+      if (appState.activeView === 'home' || appState.activeView === 'profile') renderHomeView();
+      if (appState.activeView === 'test') {renderTestView(); if(!appState.completedTests?.[meta.testGroup])openQuizRunner();}
       if (appState.activeView === 'diary') renderDiaryView();
       if (appState.activeView === 'garden') renderCombinedGarden();
       if (appState.activeView === 'map') renderMapView();
@@ -2155,19 +2142,7 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
     // =====================================================================
     // RENDER HOME / SELETTORE 4 PROFILI (SOLO INTESTAZIONI)
     // =====================================================================
-    function selectProfilePreset(role, ageBand) {
-      appState.role = role;
-      appState.ageBand = ageBand;
-      if (role === 'org' && (appState.activeView === 'test' || appState.activeView === 'diary' || appState.activeView === 'garden')) {
-        appState.activeView = 'home';
-      }
-      document.getElementById('quiz-runner-box').classList.add('hidden');
-      persistAppState();
-      renderHeaderAndTheme();
-      renderActiveView();
-      notify(getProfileMeta().label);
-    }
-
+    function selectProfilePreset(role,ageBand){draftRole=role;draftAge=ageBand;document.querySelectorAll('.profile-choice-card').forEach(c=>c.classList.toggle('selected',c.dataset.preset===(role==='org'?'org':role==='adult_citizen'?'adult':ageBand)));}
     function onHomeRegionChange() {
       const regEl = document.getElementById('home-region-select');
       const provEl = document.getElementById('home-province-select');
@@ -2177,11 +2152,13 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
 
     function saveHomeIdentity(e) {
       e.preventDefault();
-      const meta = getProfileMeta();
       const valName = document.getElementById('home-name-input').value.trim();
       const valReg = document.getElementById('home-region-select').value;
       const valProv = document.getElementById('home-province-select').value;
 
+      const key=nickKey(valName); if(!key)return; if(registry[key]&&key!==activeNick){notify('Nickname già utilizzato. Scegline un altro o accedi al profilo esistente.');return;}
+      if(activeNick && activeNick!==key) delete registry[activeNick];
+      activeNick=key; appState.role=draftRole; appState.ageBand=draftAge; const meta=getProfileMeta();
       if (valName) {
         if (meta.key === 'org') appState.names.org = valName;
         else if (meta.key === 'adult_citizen') appState.names.adult = valName;
@@ -2198,7 +2175,7 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
 
       persistAppState();
       renderHeaderAndTheme();
-      renderHomeView();
+      navigateTo('home');
       notify('Salvato.');
     }
 
@@ -2245,11 +2222,14 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
         `;
       }
 
+      if(!meta.testGroup || !appState.completedTests?.[meta.testGroup]) summaryEl.textContent=activeNick?meta.name+' · '+appState.province+(meta.testGroup?' · Test da completare':''):'';
+      document.getElementById('profile-heading').textContent=activeNick?'Modifica profilo':'Crea il tuo profilo';
+      const existing=document.getElementById('existing-profiles'); existing.replaceChildren(); if(!activeNick && Object.keys(registry).length){const label=document.createElement('p');label.textContent='Profili già presenti su questo dispositivo';existing.append(label);Object.keys(registry).forEach(key=>{const b=document.createElement('button');b.type='button';b.className='btn btn-secondary';b.textContent=key;b.onclick=()=>resumeProfile(key);existing.append(b);});}
       const idPill = document.getElementById('home-identity-profile-label');
       idPill.className = `profile-pill ${meta.pillClass}`;
       idPill.innerHTML = `${getProfileSymbolSvg(meta.key, 15)}<span>${esc(meta.label)}</span>`;
 
-      document.getElementById('home-name-input').value = meta.name;
+      document.getElementById('home-name-input').value = activeNick ? meta.name : '';
       const validRegion = ITALIA_GEOGRAFIA[appState.region] ? appState.region : 'Toscana';
       const validProvince = ITALIA_GEOGRAFIA[validRegion].includes(appState.province)
         ? appState.province
@@ -2280,6 +2260,10 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
         return;
       }
 
+      const completed=!!appState.completedTests?.[meta.testGroup];
+      document.getElementById('test-qualitative-result').classList.toggle('hidden',!completed);
+      document.querySelector('#view-test button[onclick="openQuizRunner()"]').textContent='Rifai test';
+      document.querySelector('#view-test button[onclick="openQuizRunner()"]').classList.toggle('hidden',!completed);
       const bank = QUESTION_BANKS[meta.testGroup] || QUESTION_BANKS['12-18'];
       const evalRes = evaluateQualitativeTest(meta.testGroup);
 
@@ -2320,7 +2304,7 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
           const bloom = count ? `<g transform="translate(${x} ${y})">${petals}<circle r="${r*.43}" fill="#fff8e9"/><g transform="translate(${-r*.32} ${-r*.32})">${getGentleSymbolSvg(id,r*.64,'#48216F')}</g></g>` : `<g transform="translate(${x} 165)"><path d="M0 10Q-18 -10 0 -18Q18 -10 0 10" fill="#b7cba8" stroke="#52785b" stroke-width="2"/></g>`;
           return `<g><title>${esc(QUALITATIVE_ARCHETYPES[id].badge)}: ${count===0?'Da esplorare':count===max?'Tra i tratti più presenti':'Presente nelle risposte'}</title><path d="M${x} 225V${y}" stroke="#52785b" stroke-width="4" stroke-linecap="round"/><path d="M${x} 209q-30 -3 -28 -23q25 0 28 23 M${x} 215q28 -2 28 -21q-25 0 -28 21" fill="#83a77c"/>${bloom}</g>`;
         }).join('');
-        garden.innerHTML = `<h3 style="color:#48216f;margin:0 0 8px;font-size:1.2rem">Il tuo giardino della gentilezza</h3><svg viewBox="0 0 500 245" style="width:100%;max-width:620px;height:auto;border-radius:16px;background:#f8f5fc" role="img" aria-label="Giardino delle quattro dimensioni: ${esc(evalRes.ranked.map(id=>QUALITATIVE_ARCHETYPES[id].badge).join(', '))}"><path d="M0 222Q120 201 250 222T500 220V245H0Z" fill="#dfeadd"/>${flowers}</svg><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:620px;margin:8px auto 14px">${ids.map((id,i)=>`<div style="font-size:clamp(.65rem,2.4vw,.85rem);color:#48216f;font-weight:600;overflow-wrap:anywhere">${getGentleSymbolSvg(id,20,colors[i])}<br>${esc(QUALITATIVE_ARCHETYPES[id].badge)}</div>`).join('')}</div><p style="font-size:.9rem;color:#285c46;margin:0">Ogni fiore racconta un modo di essere gentili. La grandezza riflette le tue risposte, non quanto sei gentile. Un bocciolo rappresenta una dimensione ancora da esplorare.</p><p style="font-size:.75rem;color:#62566d;margin:8px 0 0">Prima della compilazione sono visualizzate le risposte dimostrative del prototipo.</p>`;
+        garden.innerHTML = `<h3 style="color:#48216f;margin:0 0 8px;font-size:1.2rem">Il tuo giardino della gentilezza</h3><svg viewBox="0 0 500 245" style="width:100%;max-width:620px;height:auto;border-radius:16px;background:#f8f5fc" role="img" aria-label="Giardino delle quattro dimensioni: ${esc(evalRes.ranked.map(id=>QUALITATIVE_ARCHETYPES[id].badge).join(', '))}"><path d="M0 222Q120 201 250 222T500 220V245H0Z" fill="#dfeadd"/>${flowers}</svg><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:620px;margin:8px auto 14px">${ids.map((id,i)=>`<div style="font-size:clamp(.65rem,2.4vw,.85rem);color:#48216f;font-weight:600;overflow-wrap:anywhere">${getGentleSymbolSvg(id,20,colors[i])}<br>${esc(QUALITATIVE_ARCHETYPES[id].badge)}</div>`).join('')}</div><p style="font-size:.9rem;color:#285c46;margin:0">Ogni fiore racconta un modo di essere gentili. La grandezza riflette le tue risposte, non quanto sei gentile. Un bocciolo rappresenta una dimensione ancora da esplorare.</p><p style="font-size:.75rem;color:#62566d;margin:8px 0 0"></p>`;
       }
 
       const tipsEl = document.getElementById('qual-tips');
@@ -2337,12 +2321,14 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
       const bank = QUESTION_BANKS[meta.testGroup];
       quizDraftAnswers = new Array(bank.questions.length).fill(null);
       quizCurrentIndex = 0;
+      document.getElementById('test-qualitative-result').classList.add('hidden');
       document.getElementById('quiz-runner-box').classList.remove('hidden');
       renderQuizQuestion();
     }
 
     function closeQuizRunner() {
       document.getElementById('quiz-runner-box').classList.add('hidden');
+      document.getElementById('test-qualitative-result').classList.toggle('hidden',!appState.completedTests?.[getProfileMeta().testGroup]);
     }
 
 
@@ -2526,7 +2512,7 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
 
     function getAllMappedProfiles() {
       const meta = getProfileMeta();
-      const userEval = meta.testGroup ? evaluateQualitativeTest(meta.testGroup) : null;
+      const userEval = meta.testGroup && appState.completedTests?.[meta.testGroup] ? evaluateQualitativeTest(meta.testGroup) : null;
 
       const userCard = {
         id: 'current-user-card',
@@ -2539,27 +2525,12 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
         archetypeId: userEval ? userEval.dominant.id : 'none',
         note: userEval
           ? userEval.dominant.description
-          : 'Profilo Ente / Organizzazione / Associazione attivo sulla mappatura.',
+          : 'Profilo attivo sulla mappatura.',
         isDemo: false,
         isUser: true
       };
 
-      const seedWithStyle = SEED_MAP_PROFILES.map(item => {
-        const pillMap = {
-          student_6_11: 'p-6-11',
-          student_12_18: 'p-12-18',
-          adult_citizen: 'p-adult',
-          org: 'p-org'
-        };
-        return {
-          ...item,
-          archetypeId: item.profileKey === 'org' ? 'none' : item.archetypeId,
-          pillClass: pillMap[item.profileKey] || 'p-12-18',
-          isUser: false
-        };
-      });
-
-      return [userCard, ...seedWithStyle];
+      return [userCard];
     }
 
     function renderItalyMapVisual(filteredProfiles) {
@@ -2927,7 +2898,7 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
       pill.className = `profile-pill ${meta.pillClass}`;
       pill.innerHTML = `${getProfileSymbolSvg(meta.key, 15)}<span>${esc(meta.label)}</span>`;
 
-      document.getElementById('header-location-label').textContent = `${appState.province}, ${appState.region}`;
+      document.getElementById('header-location-label').textContent = activeNick ? `${appState.province}, ${appState.region}` : ''; pill.classList.toggle('hidden',!activeNick);
     }
 
     function handleResetStorage() {
@@ -2959,7 +2930,7 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
     function communityGame(i){const game=communityGames[i];document.getElementById('community-game').innerHTML=`<h3>${esc(game.title)}</h3><p>${esc(game.q)}</p>${game.a.map(a=>`<button class="btn btn-secondary" style="margin:4px" onclick="document.getElementById('community-feedback').classList.remove('hidden')">${esc(a)}</button>`).join('')}<p id="community-feedback" class="hidden" style="color:#285C46">${esc(game.feedback)}</p>`;}
     function renderCommunity(){const s=communityState(),g=communityCurrent(),expired=g&&communityExpired(g),opts=DIARY_GROUPS.map(x=>`<option value="${x.id}">${esc(QUALITATIVE_ARCHETYPES[x.id].badge)}</option>`).join('');document.getElementById('community-content').innerHTML=`<p class="card-soft" style="padding:12px">Prototipo locale: codici, giardini e sfide sono salvati solo in questo browser. Nessuna sincronizzazione tra dispositivi.</p><div class="community-grid"><form class="card-soft" style="padding:16px" onsubmit="communityJoin(event)"><h3>Entra con un codice</h3><input class="form-control" name="code" required placeholder="KIND-XXXXXX" aria-label="Codice"><button class="btn btn-primary" style="margin-top:8px">Entra</button></form><form class="card-soft" style="padding:16px" onsubmit="communityCreate(event)"><h3>Crea una comunità</h3><input class="form-control" name="name" required maxlength="80" placeholder="Nome della comunità" aria-label="Nome"><select class="form-control" name="type" aria-label="Tipo" onchange="this.form.end.disabled=this.value!=='evento';this.form.end.required=this.value==='evento'"><option value="classe">Gruppo continuativo</option><option value="evento">Evento spot</option></select><label>Scadenza (per eventi)<input class="form-control" type="date" name="end" min="${diaryToday()}" disabled></label><button class="btn btn-primary">Crea e genera codice</button></form></div>${s.groups.length?`<label>Le mie comunità<select class="form-control" onchange="communityState().active=this.value;communitySave()">${s.groups.map(x=>`<option value="${x.code}" ${x===g?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:''}${g?`<div class="card-soft" style="padding:18px;margin-top:16px"><h2>${esc(g.name)}</h2><p>Codice: <strong>${g.code}</strong> · ${g.end?'Scadenza '+esc(g.end):'Continuativa'}</p>${expired?'<p>Evento concluso: giardino in sola lettura.</p>':''}<h3>Il nostro giardino</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(65px,1fr));gap:8px;background:#edf4e9;padding:16px;border-radius:16px">${renderDiaryBlooms(g.gestures.map(x=>({...x,action:QUALITATIVE_ARCHETYPES[x.group].badge}))).replace(/<button[^>]*>/g,'<div>').replace(/<\/button>/g,'</div>')||'<p style="grid-column:1/-1">Aspettiamo il primo fiore!</p>'}</div><p>${g.gestures.length} gesti condivisi</p>${DIARY_GROUPS.map(x=>`<span style="display:inline-block;margin:5px;color:#285C46"><span style="color:${x.color}">●</span> ${esc(QUALITATIVE_ARCHETYPES[x.id].badge)}</span>`).join('')}${expired?'':`<h3>Contribuisci dal diario</h3><p>Condividi solo la categoria, non il racconto personale.</p>${appState.diaryEntries.filter(e=>!e.isDemo&&diaryGroup(e)&&!g.gestures.some(x=>x.id===e.id)).map(e=>`<button class="btn btn-secondary" style="margin:4px" data-share-gesture="${esc(e.id)}">${esc(e.action||e.category)}</button>`).join('')||'<p>Nessun nuovo gesto da condividere. <button class="btn btn-secondary" onclick="navigateTo(\'diary\')">Vai al diario</button></p>'}`}<h3>Sfide gentili</h3>${g.challenges.map(c=>`<div class="card-soft" style="padding:12px;margin:8px 0;border-left:5px solid ${DIARY_GROUPS.find(x=>x.id===c.group).color}"><strong>${esc(c.title)}</strong>${c.description?`<p>${esc(c.description)}</p>`:''}<p>Entro ${esc(c.end)}</p>${g.done.includes(c.id)?'✓ Gesto registrato':expired||c.end<diaryToday()?'Sfida conclusa':`<button class="btn btn-secondary" onclick="communityComplete('${c.id}')">Ho partecipato</button>`}</div>`).join('')||'<p>Nessuna sfida ancora.</p>'}${expired?'':`<form onsubmit="communityChallenge(event)"><label>Scegli una sfida<select class="form-control" name="suggestion" required onchange="chooseChallenge(this)"><option value="">Seleziona una proposta</option>${challengeSuggestionOptions()}<option value="other">Altro – Crea la tua sfida</option></select></label><div data-challenge-fields hidden><label>Titolo<input class="form-control" name="title" required disabled maxlength="150" placeholder="Titolo della sfida"></label><label>Descrizione<textarea class="form-control" name="description" disabled maxlength="600" placeholder="Spiega cosa fare (facoltativo)"></textarea></label><label>Categoria<select class="form-control" name="group" disabled>${opts}</select></label></div><label>Scadenza<input class="form-control" name="end" type="date" required min="${diaryToday()}" ${g.end?'max="'+esc(g.end)+'"':''}></label><button class="btn btn-primary" type="submit" disabled>Lancia una sfida</button></form>`}<h3>Giochiamo insieme</h3>${communityGames.map((x,i)=>`<button class="btn btn-secondary" style="margin:4px" onclick="communityGame(${i})">${esc(x.title)}</button>`).join('')}<div id="community-game" style="margin-top:12px"></div></div>`:''}`;document.querySelectorAll('[data-share-gesture]').forEach(b=>b.onclick=()=>communityShare(b.dataset.shareGesture));}
 
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', () => { draftRole=appState.role;draftAge=appState.ageBand;
       renderHeaderAndTheme();
       renderActiveView();
     });
