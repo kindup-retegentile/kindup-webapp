@@ -960,7 +960,7 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
 .garden-actions{margin-top:24px;padding:20px;border:1px solid #dce8d9;border-radius:22px;background:#fff}.garden-actions h3{font-size:1.35rem;color:#285c46;margin:0 0 6px}.garden-actions-intro{font-size:.92rem;color:#62566d;margin:0 0 16px}.garden-action-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.garden-action{display:flex;align-items:flex-start;gap:12px;padding:16px;border-radius:18px;background:#fff3da;border:1px solid #efdfb9;transition:transform .2s ease,box-shadow .2s ease}.garden-action:nth-child(2){background:#e2f0f3;border-color:#c5dfe5}.garden-action:hover{transform:translateY(-3px);box-shadow:0 6px 16px #48216f12}.garden-action-icon{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:12px;background:#ffffffa8;color:#90651c;font-size:1.5rem}.garden-action:nth-child(2) .garden-action-icon{color:#34778a}.garden-action strong{display:block;color:#48216f;font-size:1.05rem;margin-bottom:5px}.garden-action p{font-size:.95rem;line-height:1.55;color:#40374a;margin:0}.garden-actions-footer{text-align:center;font-style:italic;color:#52785b;font-size:.88rem;margin:16px 0 0}@media(prefers-reduced-motion:reduce){.garden-action{transition:none}.garden-action:hover{transform:none}}
 </style><style>
 .home-intro{text-align:center;margin:8px 0 12px}.home-intro p{color:var(--text-secondary);margin-top:8px}.home-orbit{position:relative;width:100%;max-width:620px;aspect-ratio:340/300;margin:0 auto 20px;isolation:isolate}.home-orbit-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.home-orbit-node,.home-orbit-core{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px}.home-orbit-node{width:27.5%;height:auto;aspect-ratio:1;box-sizing:border-box;padding:4px;border:1px solid #d5c7e4;border-radius:50%;background:var(--node-color);color:#48216F;cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .2s}.home-orbit-node strong{font-size:clamp(11px,3.1vw,21px)}.home-orbit-node span{font-size:clamp(9px,2.4vw,15px);color:#51465D}.home-orbit-node:hover:not(:disabled),.home-orbit-node:focus-visible{transform:translate(-50%,-50%) scale(1.045);box-shadow:0 6px 18px #48216f25;outline:2px solid #8950CC;z-index:2}.home-orbit-node:disabled{opacity:.42;cursor:not-allowed}.home-orbit-core{left:50%;top:49.333%;width:24.7%;aspect-ratio:1;border-radius:50%;background:#8950CC;color:white;border:3px solid white;box-shadow:0 4px 16px #48216f25;pointer-events:none}.home-orbit-core strong{font-size:clamp(15px,4vw,28px)}.home-orbit-core span{font-size:clamp(9px,2.5vw,14px)}@media(prefers-reduced-motion:reduce){.home-orbit-node{transition:none}}
-</style></head>
+</style><style>.podcast-orbit .home-orbit-node{width:23%}.podcast-orbit .home-orbit-core{top:50%}.podcast-orbit .home-orbit-node strong{font-size:clamp(10px,2.7vw,19px)}.podcast-orbit .home-orbit-node span{font-size:clamp(8px,2vw,13px)}.bottom-nav-inner{max-width:950px}</style></head>
 <body data-theme="student_12_18">
 
   <!-- Notifiche Toast -->
@@ -997,8 +997,7 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
     <!-- ==================== SEZIONE 1: HOME ==================== -->
     <section id="view-home" class="view-section card" aria-label="Home KindUp">
       <div class="home-intro"><span class="eyebrow">Piccoli gesti, grande slancio</span><h1>La gentilezza prende slancio</h1><p>Scegli da dove iniziare il tuo percorso.</p></div>
-      <nav class="home-orbit" aria-label="Esplora KindUp">
-      <svg viewBox="0 0 340 300" aria-hidden="true" class="home-orbit-lines"><g stroke="#A68BC9" stroke-width="1.5" stroke-dasharray="4 4"><path d="M170 148L65 48"/><path d="M170 148L275 48"/><path d="M170 148L65 148"/><path d="M170 148L275 148"/><path d="M170 148L65 252"/><path d="M170 148L275 252"/></g></svg><div class="home-orbit-core"><strong>KindUp</strong><span>Gentilezza</span></div><button type="button" class="home-orbit-node" data-home-view="test" style="--node-color:#BDE5FA;left:19.11765%;top:16.00000%" onclick="navigateTo('test')"><strong>Test</strong><span>Mi conosco</span></button><button type="button" class="home-orbit-node" data-home-view="diary" style="--node-color:#FFC4DF;left:80.88235%;top:16.00000%" onclick="navigateTo('diary')"><strong>Diario</strong><span>Agisco</span></button><button type="button" class="home-orbit-node" data-home-view="garden" style="--node-color:#D9ED91;left:19.11765%;top:49.33333%" onclick="navigateTo('garden')"><strong>Giardino</strong><span>Cresco</span></button><button type="button" class="home-orbit-node" data-home-view="community" style="--node-color:#A6E8DC;left:80.88235%;top:49.33333%" onclick="navigateTo('community')"><strong>Comunità</strong><span>Collaboro</span></button><button type="button" class="home-orbit-node" data-home-view="map" style="--node-color:#FFD0A0;left:19.11765%;top:84.00000%" onclick="navigateTo('map')"><strong>Mappa</strong><span>Mi connetto</span></button><button type="button" class="home-orbit-node" data-home-view="events" style="--node-color:#C9D3FF;left:80.88235%;top:84.00000%" onclick="navigateTo('events')"><strong>Eventi</strong><span>Partecipo</span></button></nav><div id="home-active-summary" class="card-soft"></div>
+      <nav class="home-orbit podcast-orbit" aria-label="Esplora KindUp"><svg viewBox="0 0 340 300" aria-hidden="true" class="home-orbit-lines"><g stroke="#A68BC9" stroke-width="1.5" stroke-dasharray="4 4"><path d="M170 150L170.00 30.00"/><path d="M170 150L263.82 75.18"/><path d="M170 150L286.99 176.70"/><path d="M170 150L222.07 258.12"/><path d="M170 150L117.93 258.12"/><path d="M170 150L53.01 176.70"/><path d="M170 150L76.18 75.18"/></g></svg><div class="home-orbit-core"><strong>KindUp</strong><span>Gentilezza</span></div><button type="button" class="home-orbit-node" data-home-view="test" style="--node-color:#BDE5FA;left:50.00000%;top:10.00000%" onclick="navigateTo('test')"><strong>Test</strong><span>Mi conosco</span></button><button type="button" class="home-orbit-node" data-home-view="diary" style="--node-color:#FFC4DF;left:77.59405%;top:25.06041%" onclick="navigateTo('diary')"><strong>Diario</strong><span>Agisco</span></button><button type="button" class="home-orbit-node" data-home-view="garden" style="--node-color:#D9ED91;left:84.40922%;top:58.90084%" onclick="navigateTo('garden')"><strong>Giardino</strong><span>Cresco</span></button><button type="button" class="home-orbit-node" data-home-view="community" style="--node-color:#A6E8DC;left:65.31354%;top:86.03875%" onclick="navigateTo('community')"><strong>Comunità</strong><span>Collaboro</span></button><button type="button" class="home-orbit-node" data-home-view="map" style="--node-color:#FFD0A0;left:34.68646%;top:86.03875%" onclick="navigateTo('map')"><strong>Mappa</strong><span>Mi connetto</span></button><button type="button" class="home-orbit-node" data-home-view="events" style="--node-color:#C9D3FF;left:15.59078%;top:58.90084%" onclick="navigateTo('events')"><strong>Eventi</strong><span>Partecipo</span></button><button type="button" class="home-orbit-node" data-home-view="podcast" style="--node-color:#F4D6A9;left:22.40595%;top:25.06041%" onclick="navigateTo('podcast')"><strong>Podcast</strong><span>Ascolto</span></button></nav><div id="home-active-summary" class="card-soft"></div>
       </section><section id="view-profile" class="view-section card hidden"><h1 id="profile-heading">Crea il tuo profilo</h1><p>Usa un nickname, senza inserire dati personali.</p><div id="existing-profiles"></div>
       <div class="mt-3" style="padding-top: 16px; border-top: 1.5px solid var(--border-color);">
         <span class="eyebrow">Scegli il tuo profilo</span>
@@ -1373,7 +1372,16 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
       </div>
     </section>
 
-  </main>
+  <section id="view-podcast" class="view-section card hidden" aria-label="Studio Podcast">
+<div class="flex-between"><div><span class="eyebrow">KindUp · Le voci della gentilezza</span><h2>🎙️ Studio Podcast</h2></div><button id="pod-unlock" class="btn btn-secondary btn-sm" type="button">Area amministratore</button></div>
+<div class="card-soft mt-3" style="background:linear-gradient(120deg,#EFEBFF,#FFF0EC)"><h3>Storie che fanno bene</h3><p>Ascolta racconti, interviste e riflessioni sulla gentilezza. Ogni voce può fare la differenza.</p></div>
+<div id="pod-admin" class="card-soft mt-3 hidden"><h3>Crea una puntata</h3><p class="mb-2">Modalità dimostrativa locale. Registra soltanto voci autorizzate, senza informazioni personali.</p>
+<label class="form-label" for="pod-title">Titolo</label><input id="pod-title" class="form-control" maxlength="100" required>
+<label class="form-label mt-2" for="pod-desc">Descrizione / trascrizione</label><textarea id="pod-desc" class="form-control" rows="3" maxlength="3000"></textarea>
+<div class="flex-row mt-3"><button id="pod-record" class="btn btn-primary" type="button">● Registra</button><button id="pod-stop" class="btn btn-secondary" type="button" disabled>■ Ferma</button><button id="pod-lock" class="btn btn-secondary" type="button">Esci dallo studio</button></div>
+<label class="form-label mt-3" for="pod-file">Oppure carica un file audio (max 30 MB)</label><input id="pod-file" type="file" accept="audio/*" class="form-control"><audio id="pod-preview" controls class="hidden mt-2" style="width:100%"></audio><button id="pod-save" type="button" class="btn btn-primary mt-3">Salva puntata locale</button></div>
+<p id="pod-status" role="status" aria-live="polite" class="mt-2"></p><h3 class="mt-3">Le puntate</h3><div id="pod-list" class="grid-2 mt-2"></div><p class="mt-2" style="font-size:.8rem;color:var(--text-secondary)">Le puntate salvate sono disponibili solo in questo browser. Nessun audio viene inviato a un server.</p></section>
+</main>
 
   <!-- Footer Essenziale -->
   <footer class="app-footer">
@@ -1434,6 +1442,7 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
         </span>
         <span>Eventi</span>
       </button>
+      <button type="button" id="bnav-podcast" class="bottom-nav-btn" onclick="navigateTo('podcast')"><span class="bottom-nav-icon" aria-hidden="true">🎙️</span><span>Podcast</span></button>
     </div>
   </nav>
 
@@ -2095,14 +2104,14 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
     // =====================================================================
     function navigateTo(viewName) {
       const meta = getProfileMeta();
-      const allowedViews = ['home', 'test', 'diary', 'garden', 'map', 'events', 'community', 'profile'];
+      const allowedViews = ['home', 'test', 'diary', 'garden', 'map', 'events', 'community', 'podcast', 'profile'];
       let target = !activeNick ? 'profile' : allowedViews.includes(viewName) ? viewName : 'home';
       if(target==='profile'){draftRole=appState.role;draftAge=appState.ageBand;}
       closeQuizRunner();
 
       if (meta.key === 'org' && (target === 'test' || target === 'diary' || target === 'garden')) {
         target = 'home';
-        notify('Per Ente / Organizzazione / Associazione sono attive Home, Mappa ed Eventi.');
+        notify('Per Ente / Organizzazione / Associazione sono attive Home, Mappa, Eventi e Podcast.');
       }
 
       appState.activeView = target;
@@ -2113,7 +2122,7 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
 
     function renderActiveView() {
       const meta = getProfileMeta();
-      const views = ['home', 'test', 'diary', 'garden', 'map', 'events', 'community', 'profile'];
+      const views = ['home', 'test', 'diary', 'garden', 'map', 'events', 'community', 'podcast', 'profile'];
 
       views.forEach(v => {
         const sectionEl = document.getElementById(`view-${v}`);
@@ -2935,5 +2944,19 @@ body[data-theme="org"]{--p-primary:#80653E;--p-primary-dark:#604b30;--p-soft:#fa
       renderActiveView();
     });
   </script>
+<script>
+(()=>{const $=id=>document.getElementById(id);let admin=false,blob=null,rec=null,stream=null,previewUrl=null,urls=[];const status=t=>$('pod-status').textContent=t;
+const db=new Promise((resolve,reject)=>{const r=indexedDB.open('kindup_podcast_local',1);r.onupgradeneeded=()=>r.result.createObjectStore('episodes',{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+async function op(mode,fn){const d=await db;return new Promise((resolve,reject)=>{const t=d.transaction('episodes',mode),r=fn(t.objectStore('episodes'));t.oncomplete=()=>resolve(r.result);t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error)})}
+async function render(){try{const rows=await op('readonly',s=>s.getAll());urls.forEach(URL.revokeObjectURL);urls=[];const list=$('pod-list');list.replaceChildren();if(!rows.length)list.textContent='Non ci sono ancora puntate. Le voci della gentilezza arriveranno presto!';rows.sort((a,b)=>b.id-a.id).forEach(e=>{const c=document.createElement('article');c.className='mapping-card';const h=document.createElement('h3');h.textContent=e.title;const p=document.createElement('p');p.textContent=e.desc;const a=document.createElement('audio');a.controls=true;a.preload='none';a.style.width='100%';a.src=URL.createObjectURL(e.blob);urls.push(a.src);c.append(h,p,a);if(admin){const b=document.createElement('button');b.className='btn btn-secondary btn-sm';b.textContent='Elimina puntata';b.onclick=async()=>{if(admin&&confirm('Eliminare questa puntata locale?')){try{await op('readwrite',s=>s.delete(e.id));await render()}catch{status('Eliminazione non riuscita.')}}};c.append(b)}list.append(c)})}catch{status('Archivio locale non disponibile.')}}
+function preview(b){blob=b;if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(b);$('pod-preview').src=previewUrl;$('pod-preview').classList.remove('hidden')}
+$('pod-unlock').onclick=()=>{if(prompt('Codice amministratore dimostrativo (non è una protezione reale)')==='KINDUP-STUDIO'){admin=true;$('pod-admin').classList.remove('hidden');render()}else status('Codice non valido.')};
+$('pod-lock').onclick=()=>{admin=false;if(rec&&rec.state!=='inactive')rec.stop();stream?.getTracks().forEach(t=>t.stop());blob=null;$('pod-preview').pause();$('pod-preview').removeAttribute('src');$('pod-preview').classList.add('hidden');if(previewUrl)URL.revokeObjectURL(previewUrl);$('pod-title').value='';$('pod-desc').value='';$('pod-file').value='';$('pod-admin').classList.add('hidden');render()};
+$('pod-record').onclick=async()=>{if(!admin)return;try{$('pod-record').disabled=true;stream=await navigator.mediaDevices.getUserMedia({audio:true});if(!admin){stream.getTracks().forEach(t=>t.stop());$('pod-record').disabled=false;return}const chunks=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());$('pod-record').disabled=false;$('pod-stop').disabled=true;if(admin){const b=new Blob(chunks,{type:rec.mimeType});if(b.size<=30*1024*1024&&b.size)preview(b);else status('Registrazione vuota o troppo grande.')}};rec.start();$('pod-stop').disabled=false;status('Registrazione in corso…')}catch{stream?.getTracks().forEach(t=>t.stop());$('pod-record').disabled=false;status('Microfono non disponibile o permesso negato. Usa HTTPS o carica un audio.')}};
+$('pod-stop').onclick=()=>{if(rec?.state==='recording'){rec.stop();status('Registrazione terminata.')}};
+$('pod-file').onchange=e=>{const f=e.target.files[0];if(admin&&f){if(!f.type.startsWith('audio/')||f.size>30*1024*1024){status('Seleziona un audio valido entro 30 MB.');return}preview(f);status('Audio pronto per l’anteprima.')}};
+$('pod-save').onclick=async()=>{if(!admin)return;const title=$('pod-title').value.trim();if(!title||!blob||rec?.state==='recording'){status('Inserisci il titolo e prepara un audio prima di salvare.');return}try{await op('readwrite',s=>s.put({id:Date.now(),title,desc:$('pod-desc').value.trim(),blob}));status('Puntata salvata in questo browser.');blob=null;$('pod-title').value='';$('pod-desc').value='';$('pod-file').value='';$('pod-preview').pause();$('pod-preview').removeAttribute('src');$('pod-preview').classList.add('hidden');if(previewUrl)URL.revokeObjectURL(previewUrl);await render()}catch{status('Salvataggio non riuscito: verifica lo spazio disponibile.')}};new MutationObserver(()=>{if($('view-podcast').classList.contains('hidden')&&admin)$('pod-lock').click()}).observe($('view-podcast'),{attributes:true,attributeFilter:['class']});render();
+})();
+</script>
 </body>
 </html>
